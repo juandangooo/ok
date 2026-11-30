@@ -10,7 +10,7 @@
 <style>
   /* ============ EDIT THESE ============ */
   :root {
-    --speed: 70s;          /* time for one full loop - bigger = slower */
+    --speed: 45s;          /* time for one full loop - bigger = slower */
     --tilt: 18deg;         /* crawl angle - 0deg = flat, Star Wars is ~25-30deg */
     --title-color: #ffffff;
     --show-color: #ffffff;
@@ -31,13 +31,13 @@
     align-items: center;
     padding: 14px 16px 0;
     box-sizing: border-box;
-    text-shadow: 0 2px 8px rgba(0,0,0,.55);
+    text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 2px 12px rgba(0,0,0,.6);
   }
   h2 {
     margin: 0 0 6px;
     font-family: "Wix Madefor Display", system-ui, sans-serif;
     font-weight: 700;
-    font-size: clamp(20px, 3.2vw, 34px);
+    font-size: clamp(24px, 4vw, 42px);
     color: var(--title-color);
     text-align: center;
     letter-spacing: .01em;
@@ -84,7 +84,7 @@
     display: block;
     font-family: "Wix Madefor Display", system-ui, sans-serif;
     font-weight: 600;
-    font-size: clamp(16px, 2.2vw, 22px);
+    font-size: clamp(20px, 3vw, 30px);
     color: var(--show-color);
   }
   .school {
@@ -92,7 +92,7 @@
     margin-top: 2px;
     font-family: "Wix Madefor Text", system-ui, sans-serif;
     font-style: italic;
-    font-size: clamp(13px, 1.6vw, 16px);
+    font-size: clamp(15px, 2.2vw, 21px);
     color: var(--school-color);
   }
 
