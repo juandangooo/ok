@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent School Productions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&family=Wix+Madefor+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============ EDIT THESE ============ */
+  :root {
+    --speed: 70s;          /* time for one full loop - bigger = slower */
+    --tilt: 18deg;         /* crawl angle - 0deg = flat, Star Wars is ~25-30deg */
+    --title-color: #ffffff;
+    --show-color: #ffffff;
+    --school-color: #f3e3b5; /* soft gold to match the banner photo */
+  }
+  /* ==================================== */
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+  .wrap {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 16px 0;
+    box-sizing: border-box;
+    text-shadow: 0 2px 8px rgba(0,0,0,.55);
+  }
+  h2 {
+    margin: 0 0 6px;
+    font-family: "Wix Madefor Display", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(20px, 3.2vw, 34px);
+    color: var(--title-color);
+    text-align: center;
+    letter-spacing: .01em;
+  }
+  .stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    max-width: 720px;
+    perspective: 520px;
+    perspective-origin: 50% 0%;
+    overflow: hidden;
+    /* soft fade in at the bottom, fade out at the top */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 72%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 72%, transparent 100%);
+  }
+  .plane {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 100%;
+    transform: rotateX(var(--tilt));
+  }
+  .crawl {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    animation: crawl var(--speed) linear infinite;
+  }
+  .stage:hover .crawl { animation-play-state: paused; }
+  @keyframes crawl {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+  ul { list-style: none; margin: 0; padding: 0; text-align: center; }
+  li { padding: 10px 0 14px; }
+  .show {
+    display: block;
+    font-family: "Wix Madefor Display", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: var(--show-color);
+  }
+  .school {
+    display: block;
+    margin-top: 2px;
+    font-family: "Wix Madefor Text", system-ui, sans-serif;
+    font-style: italic;
+    font-size: clamp(13px, 1.6vw, 16px);
+    color: var(--school-color);
+  }
+
+  /* Visitors who turn off motion get a still list */
+  @media (prefers-reduced-motion: reduce) {
+    .crawl { animation: none; }
+    .plane { transform: none; }
+    .stage { -webkit-mask-image: none; mask-image: none; overflow-y: auto; }
+    .copy { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>Recent Musicals &amp; School Productions</h2>
+  <div class="stage">
+    <div class="plane">
+      <div class="crawl">
+        <!-- ===== SHOW LIST: add, remove or reorder <li> lines here ===== -->
+        <ul class="list">
+          <li><span class="show">Disney’s Frozen: The Broadway Musical</span><span class="school">Union High School Performing Arts Company</span></li>
+          <li><span class="show">Disney’s Camp Rock: The Musical</span><span class="school">Ridgewood Avenue School</span></li>
+          <li><span class="show">Disney’s Beauty and the Beast JR.</span><span class="school">Glen Ridge Middle School Drama Club</span></li>
+          <li><span class="show">Into the Woods</span><span class="school">Union High School Performing Arts Company</span></li>
+          <li><span class="show">In the Heights</span><span class="school">Union High School Performing Arts Company</span></li>
+          <li><span class="show">Roald Dahl’s Willy Wonka JR.</span><span class="school">Ridgewood Avenue School</span></li>
+          <li><span class="show">Seussical JR.</span><span class="school">Ridgewood Avenue School Drama</span></li>
+          <li><span class="show">Les Misérables School Edition</span><span class="school">Cranford High School</span></li>
+          <li><span class="show">Disney’s The Little Mermaid</span><span class="school">Butler High School</span></li>
+          <li><span class="show">A Christmas Story, The Musical</span><span class="school">Gas Lamp Players Mainstage</span></li>
+          <li><span class="show">The Wizard of Oz (Youth Edition)</span><span class="school">Gas Lamp Juniors</span></li>
+          <li><span class="show">Fame: The Musical</span><span class="school">Gas Lamp Teens Summer Camp</span></li>
+          <li><span class="show">Twelfth Night</span><span class="school">Gas Lamp Teen Mainstage</span></li>
+          <li><span class="show">Disney’s Frozen KIDS</span><span class="school">Gas Lamp Players Fall Kids Workshop</span></li>
+          <li><span class="show">Seussical KIDS</span><span class="school">Gas Lamp Kids Workshop</span></li>
+          <li><span class="show">The Color Purple</span><span class="school">Township of Union / Daryl Stewart Productions</span></li>
+          <li><span class="show">Hear Him Roar</span><span class="school">Township of Union</span></li>
+          <li><span class="show">for colored girls who have considered suicide / when the rainbow is enuf</span><span class="school">Daryl Stewart Productions</span></li>
+          <li><span class="show">I Love You, You’re Perfect, Now Change</span><span class="school">MYZFYZT at DMK Black Box Theater</span></li>
+          <li><span class="show">UGT Cabaret Night Talent Competition: A Showcase of the Stars</span><span class="school">Township of Union</span></li>
+        </ul>
+        <!-- ============================================================== -->
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // Repeat the list so the loop is seamless - no need to edit this.
+  const list = document.querySelector('.list');
+  const copy = list.cloneNode(true);
+  copy.classList.add('copy');
+  copy.setAttribute('aria-hidden', 'true');
+  list.after(copy);
+</script>
+</body>
+</html>
