@@ -150,7 +150,14 @@
   const crawl = document.querySelector('.crawl');
 
   // Fade in once the fonts have arrived (or after 1.5s at most).
-  const show = () => crawl.classList.add('ready');
+  // Round the list to a whole number of pixels so the loop point lands exactly on the copy.
+  const snap = () => {
+    [list, copy].forEach(u => u.style.height = '');
+    const h = Math.ceil(parseFloat(getComputedStyle(list).height));
+    [list, copy].forEach(u => u.style.height = h + 'px');
+  };
+  addEventListener('resize', snap);
+  const show = () => { snap(); crawl.classList.add('ready'); };
   Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(show);
 
   // Hover: glide to a stop and glide back up to speed, instead of a sudden freeze.

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent Productions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&family=Wix+Madefor+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ EDIT THESE ============ */
+  :root {
+    --speed: 60s;          /* time for one full loop - bigger = slower */
+    --align: left;         /* left or center */
+    --title-color: #111111;
+    --show-color: #111111;
+    --school-color: #666666;
+  }
+  /* ==================================== */
+
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  .wrap {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 4px;
+    box-sizing: border-box;
+    text-align: var(--align);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-family: "Wix Madefor Display", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 4.4vw, 52px);
+    line-height: 1.1;
+    color: var(--title-color);
+  }
+  .stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  }
+  .crawl {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    animation: crawl var(--speed) linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .crawl.ready { opacity: 1; }
+  @keyframes crawl {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, -50%, 0); }
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 0 0 18px; }
+  .show {
+    display: block;
+    font-family: "Wix Madefor Text", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: clamp(16px, 1.8vw, 19px);
+    line-height: 1.35;
+    color: var(--show-color);
+  }
+  .school {
+    display: block;
+    font-family: "Wix Madefor Text", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: clamp(14px, 1.5vw, 16px);
+    line-height: 1.4;
+    color: var(--school-color);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .crawl { animation: none; opacity: 1; }
+    .stage { -webkit-mask-image: none; mask-image: none; overflow-y: auto; }
+    .copy { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>Recent productions</h2>
+  <div class="stage">
+    <div class="crawl">
+      <!-- ===== SHOW LIST: add, remove or reorder <li> lines here ===== -->
+      <ul class="list">
+          <li><span class="show">Disney’s Frozen: The Broadway Musical</span><span class="school">Union High School Performing Arts Company</span></li>
+          <li><span class="show">Disney’s Camp Rock: The Musical</span><span class="school">Ridgewood Avenue School</span></li>
+          <li><span class="show">Disney’s Beauty and the Beast JR.</span><span class="school">Glen Ridge Middle School Drama Club</span></li>
+          <li><span class="show">Into the Woods</span><span class="school">Union High School Performing Arts Company</span></li>
+          <li><span class="show">In the Heights</span><span class="school">Union High School Performing Arts Company</span></li>
+          <li><span class="show">Roald Dahl’s Willy Wonka JR.</span><span class="school">Ridgewood Avenue School</span></li>
+          <li><span class="show">Seussical JR.</span><span class="school">Ridgewood Avenue School Drama</span></li>
+          <li><span class="show">Les Misérables School Edition</span><span class="school">Cranford High School</span></li>
+          <li><span class="show">Disney’s The Little Mermaid</span><span class="school">Butler High School</span></li>
+          <li><span class="show">A Christmas Story, The Musical</span><span class="school">Gas Lamp Players Mainstage</span></li>
+          <li><span class="show">The Wizard of Oz (Youth Edition)</span><span class="school">Gas Lamp Juniors</span></li>
+          <li><span class="show">Fame: The Musical</span><span class="school">Gas Lamp Teens Summer Camp</span></li>
+          <li><span class="show">Twelfth Night</span><span class="school">Gas Lamp Teen Mainstage</span></li>
+          <li><span class="show">Disney’s Frozen KIDS</span><span class="school">Gas Lamp Players Fall Kids Workshop</span></li>
+          <li><span class="show">Seussical KIDS</span><span class="school">Gas Lamp Kids Workshop</span></li>
+          <li><span class="show">The Color Purple</span><span class="school">Township of Union / Daryl Stewart Productions</span></li>
+          <li><span class="show">Hear Him Roar</span><span class="school">Township of Union</span></li>
+          <li><span class="show">for colored girls who have considered suicide / when the rainbow is enuf</span><span class="school">Daryl Stewart Productions</span></li>
+          <li><span class="show">I Love You, You’re Perfect, Now Change</span><span class="school">MYZFYZT at DMK Black Box Theater</span></li>
+          <li><span class="show">UGT Cabaret Night Talent Competition: A Showcase of the Stars</span><span class="school">Township of Union</span></li>
+      </ul>
+      <!-- ============================================================== -->
+    </div>
+  </div>
+</div>
+<script>
+  // Repeat the list so the loop is seamless - no need to edit this.
+  const list = document.querySelector('.list');
+  const copy = list.cloneNode(true);
+  copy.classList.add('copy');
+  copy.setAttribute('aria-hidden', 'true');
+  list.after(copy);
+
+  const crawl = document.querySelector('.crawl');
+
+  // Fade in once the fonts have arrived (or after 1.5s at most).
+  // Round the list to a whole number of pixels so the loop point lands exactly on the copy.
+  const snap = () => {
+    [list, copy].forEach(u => u.style.height = '');
+    const h = Math.ceil(parseFloat(getComputedStyle(list).height));
+    [list, copy].forEach(u => u.style.height = h + 'px');
+  };
+  addEventListener('resize', snap);
+  const show = () => { snap(); crawl.classList.add('ready'); };
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(show);
+
+  // Hover: glide to a stop and glide back up to speed, instead of a sudden freeze.
+  const anim = crawl.getAnimations ? crawl.getAnimations()[0] : null;
+  if (anim && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let target = 1, rate = 1, raf = 0;
+    const step = () => {
+      rate += (target - rate) * 0.08;
+      if (Math.abs(target - rate) < 0.002) rate = target;
+      anim.updatePlaybackRate(rate);
+      raf = rate === target ? 0 : requestAnimationFrame(step);
+    };
+    const go = t => { target = t; if (!raf) raf = requestAnimationFrame(step); };
+    const stage = document.querySelector('.stage');
+    stage.addEventListener('mouseenter', () => go(0));
+    stage.addEventListener('mouseleave', () => go(1));
+  }
+</script>
+</body>
+</html>
