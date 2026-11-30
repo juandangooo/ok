@@ -59,16 +59,24 @@
     inset: 0;
     transform-origin: 50% 100%;
     transform: rotateX(var(--tilt));
+    transform-style: preserve-3d;
   }
   .crawl {
     position: absolute;
     left: 0; right: 0; top: 0;
+    /* runs on the graphics card, off the main thread, so page activity can't stutter it */
     animation: crawl var(--speed) linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    /* hidden until the fonts are loaded, then fades in - no text jumping on first load */
+    opacity: 0;
+    transition: opacity 1.2s ease;
   }
-  .stage:hover .crawl { animation-play-state: paused; }
+  .crawl.ready { opacity: 1; }
   @keyframes crawl {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-50%); }
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, -50%, 0); }
   }
   ul { list-style: none; margin: 0; padding: 0; text-align: center; }
   li { padding: 10px 0 14px; }
@@ -138,6 +146,28 @@
   copy.classList.add('copy');
   copy.setAttribute('aria-hidden', 'true');
   list.after(copy);
+
+  const crawl = document.querySelector('.crawl');
+
+  // Fade in once the fonts have arrived (or after 1.5s at most).
+  const show = () => crawl.classList.add('ready');
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(show);
+
+  // Hover: glide to a stop and glide back up to speed, instead of a sudden freeze.
+  const anim = crawl.getAnimations ? crawl.getAnimations()[0] : null;
+  if (anim && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let target = 1, rate = 1, raf = 0;
+    const step = () => {
+      rate += (target - rate) * 0.08;
+      if (Math.abs(target - rate) < 0.002) rate = target;
+      anim.updatePlaybackRate(rate);
+      raf = rate === target ? 0 : requestAnimationFrame(step);
+    };
+    const go = t => { target = t; if (!raf) raf = requestAnimationFrame(step); };
+    const stage = document.querySelector('.stage');
+    stage.addEventListener('mouseenter', () => go(0));
+    stage.addEventListener('mouseleave', () => go(1));
+  }
 </script>
 </body>
 </html>
