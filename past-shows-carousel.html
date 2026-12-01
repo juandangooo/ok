@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Shows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Wix+Madefor+Display:wght@600;700&family=Wix+Madefor+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ EDIT THESE ============ */
+  :root {
+    --autoplay: 4500;      /* ms each poster stays up; set 0 to turn auto-advance off */
+    --text: #111111;
+    --muted: #666666;
+    --accent: #e8213b;     /* Hellhound red, used on the arrows */
+    --peek: 0.38;          /* how visible the posters on either side are: 0 = only one poster shows */
+  }
+  /* ==================================== */
+
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: "Wix Madefor Text", system-ui, sans-serif; color: var(--text); }
+  .carousel {
+    position: relative; height: 100%;
+    display: flex; flex-direction: column;
+    user-select: none; -webkit-user-select: none;
+    opacity: 0; transition: opacity .8s ease;
+  }
+  .carousel.ready { opacity: 1; }
+  .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: pan-y; }
+  .slide {
+    position: absolute; top: 4%; bottom: 0; left: 50%;
+    aspect-ratio: 2 / 3;
+    transform: translateX(-50%);
+    transition: transform .7s cubic-bezier(.22,.7,.2,1), opacity .7s ease, filter .7s ease;
+    will-change: transform, opacity;
+    cursor: pointer;
+  }
+  .slide.center { cursor: default; }
+  .slide img, .slide .ph { width: 100%; height: 100%; border-radius: 0; }
+  .slide img { display: block; object-fit: cover; }
+  /* stand-in poster until a real image is added */
+  .ph {
+    box-sizing: border-box; padding: 12% 10%;
+    display: flex; flex-direction: column; justify-content: space-between; text-align: center;
+    color: #fff; overflow: hidden;
+  }
+  .ph .pre { font-size: clamp(9px, 1.4vh, 13px); letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+  .ph .t {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 800;
+    font-size: clamp(18px, 5.2vh, 46px); line-height: 1.05;
+    text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .ph .t.long { font-size: clamp(14px, 3.4vh, 30px); }
+  .ph .by { font-size: clamp(9px, 1.5vh, 14px); line-height: 1.35; opacity: .9; }
+  .ph .rule { width: 36%; height: 2px; background: currentColor; opacity: .55; margin: 0 auto; }
+
+  .caption { text-align: center; padding: 14px 16px 4px; min-height: 62px; }
+  .caption .show {
+    font-family: "Wix Madefor Display", system-ui, sans-serif; font-weight: 700;
+    font-size: clamp(17px, 2.2vw, 22px); line-height: 1.25;
+  }
+  .caption .school { color: var(--muted); font-size: clamp(14px, 1.6vw, 16px); margin-top: 2px; }
+  .caption > div { transition: opacity .35s ease; }
+  .caption.fade > div { opacity: 0; }
+
+  .nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 0; background: rgba(255,255,255,.92); color: var(--accent);
+    font-size: 22px; line-height: 46px; text-align: center; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15); z-index: 50; padding: 0;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .nav:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
+  .nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .prev { left: 10px; } .next { right: 10px; }
+  .count { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .08em; padding-bottom: 6px; }
+
+  @media (prefers-reduced-motion: reduce) { .slide, .caption > div { transition: none; } }
+</style>
+</head>
+<body>
+<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Past shows">
+  <div class="stage"></div>
+  <button class="nav prev" aria-label="Previous show">&#8249;</button>
+  <button class="nav next" aria-label="Next show">&#8250;</button>
+  <div class="caption" aria-live="polite"><div><div class="show"></div><div class="school"></div></div></div>
+  <div class="count"></div>
+</div>
+
+<script>
+/* ===================== SHOW LIST =====================
+   img: paste the poster image link between the quotes.
+        Leave it "" and a styled stand-in poster is shown instead.
+   Add, remove or reorder lines freely.                    */
+const SHOWS = [
+  { show: "Disney’s Frozen: The Broadway Musical", school: "Union High School Performing Arts Company", img: "" },
+  { show: "Disney’s Camp Rock: The Musical", school: "Ridgewood Avenue School", img: "" },
+  { show: "Disney’s Beauty and the Beast JR.", school: "Glen Ridge Middle School Drama Club", img: "" },
+  { show: "Into the Woods", school: "Union High School Performing Arts Company", img: "" },
+  { show: "In the Heights", school: "Union High School Performing Arts Company", img: "" },
+  { show: "Roald Dahl’s Willy Wonka JR.", school: "Ridgewood Avenue School", img: "" },
+  { show: "Seussical JR.", school: "Ridgewood Avenue School Drama", img: "" },
+  { show: "Les Misérables School Edition", school: "Cranford High School", img: "" },
+  { show: "Disney’s The Little Mermaid", school: "Butler High School", img: "" },
+  { show: "A Christmas Story, The Musical", school: "Gas Lamp Players Mainstage", img: "" },
+  { show: "The Wizard of Oz (Youth Edition)", school: "Gas Lamp Juniors", img: "" },
+  { show: "Fame: The Musical", school: "Gas Lamp Teens Summer Camp", img: "" },
+  { show: "Twelfth Night", school: "Gas Lamp Teen Mainstage", img: "" },
+  { show: "Disney’s Frozen KIDS", school: "Gas Lamp Players Fall Kids Workshop", img: "" },
+  { show: "Seussical KIDS", school: "Gas Lamp Kids Workshop", img: "" },
+  { show: "The Color Purple", school: "Township of Union / Daryl Stewart Productions", img: "" },
+  { show: "Hear Him Roar", school: "Township of Union", img: "" },
+  { show: "for colored girls who have considered suicide / when the rainbow is enuf", school: "Daryl Stewart Productions", img: "" },
+  { show: "I Love You, You’re Perfect, Now Change", school: "MYZFYZT at DMK Black Box Theater", img: "" },
+  { show: "UGT Cabaret Night Talent Competition: A Showcase of the Stars", school: "Township of Union", img: "" },
+];
+/* ===================================================== */
+
+(() => {
+  const root = document.querySelector('.carousel');
+  const stage = root.querySelector('.stage');
+  const cap = root.querySelector('.caption');
+  const capShow = cap.querySelector('.show'), capSchool = cap.querySelector('.school');
+  const count = root.querySelector('.count');
+  const n = SHOWS.length;
+  const COLORS = [
+    ['#7a0f1c','#2a0509'], ['#14245c','#060b22'], ['#4b1a6b','#170722'], ['#0f4a3c','#04190f'],
+    ['#8a5a12','#2b1a03'], ['#1d1d1d','#000000'], ['#7c2050','#24061a'], ['#0e3f6e','#03132a'],
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  const slides = SHOWS.map((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'slide';
+    if (s.img) {
+      el.innerHTML = `<img src="${esc(s.img)}" alt="${esc(s.show)} poster" draggable="false" loading="${i < 3 || i > n - 3 ? 'eager' : 'lazy'}">`;
+    } else {
+      const [a, b] = COLORS[i % COLORS.length];
+      const long = s.show.length > 34 ? ' long' : '';
+      el.innerHTML = `<div class="ph" style="background:linear-gradient(160deg,${a},${b})">
+        <div class="pre">${esc(s.school)}<br>proudly presents</div>
+        <div class="t${long}">${esc(s.show)}</div>
+        <div><div class="rule"></div><div class="by" style="margin-top:10px">Sound &amp; Lighting<br>Hellhound Audio</div></div>
+      </div>`;
+    }
+    el.addEventListener('click', () => { const o = rel(i); if (o) go(cur + o); });
+    stage.appendChild(el);
+    return el;
+  });
+
+  let cur = 0;
+  const prevOff = new Array(n).fill(null);
+  // shortest signed distance from the current slide, so the loop wraps with no jump
+  const rel = i => { let d = ((i - cur) % n + n) % n; if (d > n / 2) d -= n; return d; };
+
+  const peek = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--peek'));
+  function layout() {
+    const w = slides[0].getBoundingClientRect().width || 200;
+    const gap = w * 0.82;
+    slides.forEach((el, i) => {
+      const o = rel(i), a = Math.abs(o);
+      // a slide jumping from one far edge to the other moves instantly while invisible
+      const wrapped = prevOff[i] !== null && Math.abs(o - prevOff[i]) > 2;
+      el.style.transition = wrapped ? 'none' : '';
+      el.style.transform = `translateX(calc(-50% + ${o * gap}px)) scale(${a === 0 ? 1 : a === 1 ? .78 : .62})`;
+      el.style.opacity = a === 0 ? 1 : a === 1 ? peek : a === 2 ? peek / 3 : 0;
+      el.style.filter = a === 0 ? 'none' : 'grayscale(.35)';
+      el.style.zIndex = 10 - a;
+      el.style.pointerEvents = a === 0 || (a === 1 && peek > 0) ? 'auto' : 'none';
+      el.classList.toggle('center', a === 0);
+      el.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
+      if (wrapped) el.offsetWidth; // apply the instant move before re-enabling transitions
+      prevOff[i] = o;
+    });
+    count.textContent = `${cur + 1} / ${n}`;
+  }
+
+  let capTimer;
+  function setCaption(instant) {
+    const s = SHOWS[cur];
+    if (instant) { capShow.textContent = s.show; capSchool.textContent = s.school; return; }
+    cap.classList.add('fade');
+    clearTimeout(capTimer);
+    capTimer = setTimeout(() => { capShow.textContent = s.show; capSchool.textContent = s.school; cap.classList.remove('fade'); }, 300);
+  }
+
+  function go(i) { cur = ((i % n) + n) % n; layout(); setCaption(); restart(); }
+
+  root.querySelector('.prev').addEventListener('click', () => go(cur - 1));
+  root.querySelector('.next').addEventListener('click', () => go(cur + 1));
+  addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+
+  // swipe on phones and tablets
+  let x0 = null;
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+  });
+
+  // auto-advance, paused while hovering or when the tab is hidden
+  const delay = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--autoplay')) || 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null, hover = false;
+  function restart() {
+    clearTimeout(timer);
+    if (delay > 0 && !reduce && !hover && !document.hidden) timer = setTimeout(() => go(cur + 1), delay);
+  }
+  root.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
+  root.addEventListener('mouseleave', () => { hover = false; restart(); });
+  document.addEventListener('visibilitychange', restart);
+  addEventListener('resize', layout);
+
+  layout(); setCaption(true);
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => {
+    layout(); root.classList.add('ready'); restart();
+  });
+})();
+</script>
+</body>
+</html>
