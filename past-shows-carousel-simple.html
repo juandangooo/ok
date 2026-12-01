@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Productions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&family=Wix+Madefor+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============ EDIT THESE ============ */
+  :root {
+    --autoplay: 5000;   /* ms each poster stays up; 0 = no auto-advance */
+    --peek: 0;       /* how visible the side posters are; 0 = only one poster shows */
+    --text: #111111;
+    --muted: #6b6b6b;
+    --accent: #e8213b;  /* Hellhound red */
+  }
+  /* ==================================== */
+
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: "Wix Madefor Text", system-ui, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+  .pp { position: relative; height: 100%; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; }
+
+
+  .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: pan-y; cursor: grab; }
+  .stage.dragging { cursor: grabbing; }
+  .slide {
+    position: absolute; top: 3%; bottom: 3%; left: 50%;
+    aspect-ratio: 3 / 4; max-width: 86%;
+    display: flex; align-items: center; justify-content: center;
+    transform: translateX(-50%);
+    transition: transform .75s cubic-bezier(.2,.75,.2,1), opacity .75s ease;
+    will-change: transform, opacity;
+  }
+  .stage.dragging .slide { transition: none; }
+  .slide img {
+    max-width: 100%; max-height: 100%; display: block;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,.3);
+    pointer-events: none; -webkit-user-drag: none;
+    background: #eee;
+  }
+
+  .nav {
+    position: absolute; top: 50%; z-index: 20; width: 48px; height: 48px; margin-top: -24px; padding: 0;
+    border-radius: 50%; border: 1.5px solid rgba(0,0,0,.14); background: rgba(255,255,255,.9);
+    color: var(--text); cursor: pointer; display: grid; place-items: center;
+    transition: background .2s, border-color .2s, color .2s, transform .2s;
+  }
+  .nav svg { width: 18px; height: 18px; }
+  .nav:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
+  .nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .prev { left: 12px; } .next { right: 12px; }
+
+  .info { text-align: center; padding: 14px 16px 0; min-height: 74px; }
+  .info > div { transition: opacity .35s ease, transform .35s ease; }
+  .info.swap > div { opacity: 0; transform: translateY(4px); }
+  .show { font-family: "Wix Madefor Display", system-ui, sans-serif; font-weight: 700; font-size: clamp(18px, 2.3vw, 24px); line-height: 1.2; text-wrap: balance; }
+  .org { color: var(--muted); font-size: clamp(14px, 1.6vw, 16px); margin-top: 3px; }
+  .when { color: var(--accent); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; margin-top: 6px; min-height: 1em; }
+
+  .count { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .1em; padding: 10px 0 4px; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 560px) {
+    .nav { display: none; }
+    .slide { max-width: 78%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .info > div { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="pp" role="region" aria-roledescription="carousel" aria-label="Past productions" tabindex="0">
+    <div class="stage"></div>
+  <button class="nav prev" aria-label="Previous show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav next" aria-label="Next show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="info" aria-live="polite"><div><div class="show"></div><div class="org"></div><div class="when"></div></div></div>
+  <div class="count" aria-hidden="true"></div>
+</div>
+
+<script>
+/* ===================== SHOW LIST =====================
+   img:  link to the poster image
+   when: optional, shown in small red letters ("" to leave out)
+   Add, remove or reorder lines freely - newest first reads best. */
+const SHOWS = [
+  { show: "Disney’s Frozen: The Broadway Musical", org: "Union High School Performing Arts Company", when: "March 2026", img: "https://static.wixstatic.com/media/b787da_895cfe56219d4e0881431c7a781db7d4~mv2.jpg" },
+  { show: "Disney’s Camp Rock: The Musical", org: "Ridgewood Avenue School", when: "May 2026", img: "https://static.wixstatic.com/media/b787da_30f99022bfb04b95a9ded0e204caa22d~mv2.jpg" },
+  { show: "Seussical KIDS", org: "Gas Lamp Kids Workshop", when: "Spring 2026", img: "https://static.wixstatic.com/media/b787da_b6439b25ff7e464ab7d3eb85014b679d~mv2.jpg" },
+  { show: "Fame: The Musical", org: "Gas Lamp Teens Summer Camp", when: "Summer 2026", img: "https://static.wixstatic.com/media/b787da_a0c8b9a40d0745b6b75103d61a6c8327~mv2.jpg" },
+  { show: "How to Train Your Dragon The Musical JR.", org: "Gas Lamp Players Junior Mainstage", when: "", img: "https://static.wixstatic.com/media/b787da_bde1e247fc1d4d2d9c643110bbdc4395~mv2.jpg" },
+  { show: "I Love You, You’re Perfect, Now Change", org: "MYZFYZT at DMK Black Box Theater", when: "", img: "https://static.wixstatic.com/media/b787da_5dc224dbfa6740a9a83dbd10920b25e1~mv2.jpg" },
+  { show: "The Color Purple", org: "Township of Union / Daryl Stewart Productions", when: "", img: "https://static.wixstatic.com/media/b787da_8273fdeeb2704a6bab6eb1c8166f41b4~mv2.jpg" },
+  { show: "for colored girls who have considered suicide / when the rainbow is enuf", org: "Daryl Stewart Productions", when: "", img: "https://static.wixstatic.com/media/b787da_28988c49fa6f467e947f28dcd598be73~mv2.jpg" },
+  { show: "A Christmas Story, The Musical", org: "Gas Lamp Players Mainstage", when: "December 2025", img: "https://static.wixstatic.com/media/b787da_da09b4fb7c714204b19d956a214789b9~mv2.jpg" },
+  { show: "The Wizard of Oz (Youth Edition)", org: "Gas Lamp Juniors", when: "November 2025", img: "https://static.wixstatic.com/media/b787da_683870caae46422bb20c509cd0d3e60f~mv2.jpg" },
+  { show: "Into the Woods", org: "Union High School Performing Arts Company", when: "April 2025", img: "https://static.wixstatic.com/media/b787da_3882fe3e38ce49ba82a0b85a21a73032~mv2.jpg" },
+  { show: "In the Heights", org: "Union High School Performing Arts Company", when: "January 2025", img: "https://static.wixstatic.com/media/b787da_28f0de22f9ce4ad7988ad4769b9ae67b~mv2.jpg" },
+];
+/* ===================================================== */
+
+(() => {
+  const L = SHOWS.filter(s => s.img), n = L.length;
+  const root = document.querySelector('.pp'), stage = root.querySelector('.stage');
+  const info = root.querySelector('.info'), count = root.querySelector('.count');
+  const [fShow, fOrg, fWhen] = ['.show', '.org', '.when'].map(q => info.querySelector(q));
+  const css = getComputedStyle(document.documentElement);
+  const peek = parseFloat(css.getPropertyValue('--peek'));
+  const delay = parseInt(css.getPropertyValue('--autoplay')) || 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!n) return;
+
+  const slides = L.map((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'slide';
+    const img = new Image();
+    img.src = s.img; img.alt = `${s.show} poster`; img.decoding = 'async'; img.draggable = false;
+    el.appendChild(img); stage.appendChild(el);
+    return el;
+  });
+
+  let cur = 0, drag = 0;
+  const prev = new Array(n).fill(null);
+  const rel = i => { let d = ((i - cur) % n + n) % n; if (d > n / 2) d -= n; return d; };
+
+  function layout() {
+    const w = slides[0].offsetWidth || 300;
+    const step = w * 0.9;
+    slides.forEach((el, i) => {
+      const o = rel(i), a = Math.abs(o);
+      const jump = prev[i] !== null && Math.abs(o - prev[i]) > 2;
+      if (jump) el.style.transition = 'none';
+      const s = a === 0 ? 1 : .8;
+      el.style.transform = `translateX(calc(-50% + ${o * step + drag}px)) scale(${s})`;
+      el.style.opacity = a === 0 ? 1 : a === 1 ? peek : 0;
+      el.style.zIndex = 10 - a;
+      el.setAttribute('aria-hidden', a ? 'true' : 'false');
+      if (jump) { el.offsetWidth; el.style.transition = ''; }
+      prev[i] = o;
+    });
+  }
+
+  let t;
+  function caption(instant) {
+    const s = L[cur];
+    const set = () => { fShow.textContent = s.show; fOrg.textContent = s.org; fWhen.textContent = s.when || ''; };
+    if (instant || reduce) return set();
+    info.classList.add('swap'); clearTimeout(t);
+    t = setTimeout(() => { set(); info.classList.remove('swap'); }, 280);
+  }
+
+  let timer = null, hover = false;
+  function restart() {
+    clearTimeout(timer);
+    if (delay > 0 && !reduce && !hover && !document.hidden) timer = setTimeout(() => go(cur + 1), delay);
+  }
+
+  function go(i, instant) {
+    cur = ((i % n) + n) % n;
+    layout(); caption(instant); count.textContent = `${cur + 1} / ${n}`; restart();
+    // warm the cache for the next two posters
+    [1, 2, -1].forEach(k => { const im = new Image(); im.src = L[(cur + k + n) % n].img; });
+  }
+
+  root.querySelector('.prev').addEventListener('click', () => go(cur - 1));
+  root.querySelector('.next').addEventListener('click', () => go(cur + 1));
+  root.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  });
+
+  // drag / swipe that follows the finger, then settles
+  let x0 = null, moved = false;
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; stage.setPointerCapture(e.pointerId); clearTimeout(timer); });
+  stage.addEventListener('pointermove', e => {
+    if (x0 === null) return;
+    drag = e.clientX - x0;
+    if (Math.abs(drag) > 4) { moved = true; stage.classList.add('dragging'); layout(); }
+  });
+  const end = e => {
+    if (x0 === null) return;
+    const dx = drag; x0 = null; drag = 0; stage.classList.remove('dragging');
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    else if (!moved) {
+      // tap on a side poster jumps to it
+      const r = stage.getBoundingClientRect(), mid = r.left + r.width / 2, w = slides[0].offsetWidth;
+      if (e.clientX > mid + w / 2) go(cur + 1); else if (e.clientX < mid - w / 2) go(cur - 1); else { layout(); restart(); }
+    } else { layout(); restart(); }
+  };
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+
+  root.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
+  root.addEventListener('mouseleave', () => { hover = false; restart(); });
+  document.addEventListener('visibilitychange', restart);
+  addEventListener('resize', layout);
+
+  go(0, true);
+})();
+</script>
+</body>
+</html>
