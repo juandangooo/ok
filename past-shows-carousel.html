@@ -116,22 +116,26 @@ const SHOWS = [
   { show: "I Love You, You’re Perfect, Now Change", school: "MYZFYZT at DMK Black Box Theater", img: "" },
   { show: "UGT Cabaret Night Talent Competition: A Showcase of the Stars", school: "Township of Union", img: "" },
 ];
+/* Shows with no poster yet: false = leave them out of the carousel, true = show a stand-in */
+const SHOW_STANDINS = false;
 /* ===================================================== */
 
 (() => {
+  const withPosters = SHOWS.filter(s => s.img);
+  const LIST = SHOW_STANDINS || withPosters.length === 0 ? SHOWS : withPosters;
   const root = document.querySelector('.carousel');
   const stage = root.querySelector('.stage');
   const cap = root.querySelector('.caption');
   const capShow = cap.querySelector('.show'), capSchool = cap.querySelector('.school');
   const count = root.querySelector('.count');
-  const n = SHOWS.length;
+  const n = LIST.length;
   const COLORS = [
     ['#7a0f1c','#2a0509'], ['#14245c','#060b22'], ['#4b1a6b','#170722'], ['#0f4a3c','#04190f'],
     ['#8a5a12','#2b1a03'], ['#1d1d1d','#000000'], ['#7c2050','#24061a'], ['#0e3f6e','#03132a'],
   ];
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  const slides = SHOWS.map((s, i) => {
+  const slides = LIST.map((s, i) => {
     const el = document.createElement('div');
     el.className = 'slide';
     if (s.img) {
@@ -179,7 +183,7 @@ const SHOWS = [
 
   let capTimer;
   function setCaption(instant) {
-    const s = SHOWS[cur];
+    const s = LIST[cur];
     if (instant) { capShow.textContent = s.show; capSchool.textContent = s.school; return; }
     cap.classList.add('fade');
     clearTimeout(capTimer);
