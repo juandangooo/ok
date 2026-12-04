@@ -50,3 +50,22 @@ Both ends are ladder-locks, the same as the original.
 - **Strap slots:** 1 mm wider than the strap and 3.5 mm long, enough for a doubled strap about 1.5 mm thick.
 
 Regenerate with `python3 build_buckle.py && python3 make_files.py`.
+
+---
+
+# Simpler option: G-hook for 1 inch strap (`ghook_1inch.3mf`)
+Two solid pieces with **nothing that bends or snaps**.
+
+![hooked](preview/ghook_hooked.png) ![cutaway](preview/ghook_cutaway.png)
+
+- **G-hook** (blue) goes on the **top strap**. It prints **standing on its side**, so the hook's curve lies in the print layers, which is its strongest direction.
+- **Catch plate** goes on the **bottom strap**. It prints **upside down**, so its raised catch bar sits on the bed and needs no supports.
+- **Thread both** like the buckle: up through the slot nearest the hook or catch, over the middle bar, down through the outer slot.
+- **Close it:** drop the hook into the catch plate's window, slide the tip under the bar, and pull the strap tight.
+  To open, push the hook 3 mm toward the catch plate and lift.
+- **Checked:**
+  - under tension the hook seats on the bar within 0.35 mm;
+  - when slack, the tucked tip stops it lifting off;
+  - the opening path is clear;
+  - in a hard 150 N yank the hook stays at about 1/5 of the plastic's strength.
+- **Print settings:** PETG or PLA, 4 walls, 100 % infill, no supports. Turn on a **brim** for the G-hook, because it stands 33 mm tall on a narrow base.
