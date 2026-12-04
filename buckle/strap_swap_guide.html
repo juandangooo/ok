@@ -1,0 +1,210 @@
+<title>G-Hook Strap Swap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a flat-pack assembly sheet
+   IDEA the paper instruction booklet in the box: numbered panels, line drawings, almost no words
+   PICTURE each step is a true-scale side or top drawing of the real parts (hook profile from the print file)
+   COLOUR white paper, black ink, light grey part fills, strap in mid grey; green tick / red cross only for do/don't
+   TYPE Noto Sans 800 for step numbers, Noto Sans for the one-line captions
+   LAYOUT parts box on top, then step panels two per row on a laptop, one per row on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#ececec);--part:light-dark(#e9e9e9,#2a2a2a);--strap:light-dark(#8d97a5,#6d7886);--soft:light-dark(#6b6b6b,#a5a5a5);--rule:light-dark(#d6d6d6,#333);--ok:#1f8a4c;--no:#d23b2f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:22px}
+h1{font-weight:800;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+header p{margin:0;color:var(--soft);max-width:34em}
+.box{border:2px solid var(--ink);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.box figure{margin:0;text-align:center}
+.box b{display:block;font-size:22px;font-weight:800}
+.box small{color:var(--soft);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:8px}
+.step{padding:22px 4px 26px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start}
+.steps .step:nth-child(odd){padding-right:28px;border-right:1px solid var(--rule)}
+.steps .step:nth-child(even){padding-left:28px}
+.n{font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em}
+.cap{align-self:center;font-weight:600}
+.cap span{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.step svg{grid-column:1/-1;width:100%;height:auto;margin-top:10px;display:block}
+.pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair svg{margin-top:10px;grid-column:auto}
+svg text{font:700 17px "Noto Sans",system-ui,sans-serif;fill:var(--ink)}
+svg .lab{font-weight:400;font-size:15px;fill:var(--soft)}
+footer{margin-top:22px;color:var(--soft);font-size:14px}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps .step:nth-child(odd),.steps .step:nth-child(even){padding-left:4px;padding-right:4px;border-right:0}}
+
+</style>
+
+<div class="wrap">
+<header>
+  <div>
+    <h1>G-hook strap swap</h1>
+    <p>Old broken buckle off, printed G-hook on. About 5 minutes, no sewing, no glue.</p>
+  </div>
+  <div class="box" id="parts"></div>
+</header>
+
+<section class="steps">
+  <div class="step"><div class="n">1</div><div class="cap">Unclip the old buckle<span>Squeeze both side tabs, pull apart.</span></div><svg id="s1" viewBox="0 0 480 220"></svg></div>
+  <div class="step"><div class="n">2</div><div class="cap">Old top piece off<span>Slide the strap out through the broken side.</span></div>
+    <div class="pair"><svg id="s2a" viewBox="0 0 240 200"></svg><svg id="s2b" viewBox="0 0 240 200"></svg></div></div>
+  <div class="step"><div class="n">3</div><div class="cap">Old bottom piece off<span>Pull the strap end back out the way it went in.</span></div><svg id="s3" viewBox="0 0 480 220"></svg></div>
+  <div class="step"><div class="n">4</div><div class="cap">Which goes where<span>Hook on the top strap pointing down. Catch plate on the bottom strap.</span></div><svg id="s4" viewBox="0 0 480 300"></svg></div>
+  <div class="step"><div class="n">5</div><div class="cap">Thread the G-hook<span>From behind: up the slot by the hook, over the ridged bar, down the outer slot.</span></div><svg id="s5" viewBox="0 0 480 210"></svg></div>
+  <div class="step"><div class="n">6</div><div class="cap">Thread the catch plate<span>Same way: up the slot by the window, over the bar, down the outer slot.</span></div><svg id="s6" viewBox="0 0 480 210"></svg></div>
+  <div class="step"><div class="n">7</div><div class="cap">Roll the top down<span>Three folds, as usual.</span></div><svg id="s7" viewBox="0 0 480 220"></svg></div>
+  <div class="step"><div class="n">8</div><div class="cap">Hook on<span>Tip into the window, slide it under the bar, pull the strap end tight.</span></div>
+    <div class="pair"><svg id="s8a" viewBox="0 0 240 200"></svg><svg id="s8b" viewBox="0 0 240 200"></svg></div></div>
+  <div class="step"><div class="n">9</div><div class="cap">Check<span>Ridges face you. Hook flat, tip under the bar.</span></div>
+    <div class="pair"><svg id="s9a" viewBox="0 0 240 190"></svg><svg id="s9b" viewBox="0 0 240 190"></svg></div></div>
+  <div class="step"><div class="n">10</div><div class="cap">To open<span>Push the hook toward the plate, then lift.</span></div><svg id="s10" viewBox="0 0 480 210"></svg></div>
+</section>
+<footer>Drawings are true to scale: the hook and plate shapes come straight from the print files. The tail of each strap is the loose end; pull it to tighten.</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const L='stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const part=`fill="var(--part)" ${L}`;
+/* true part geometry in mm: side section through the middle. y along the strap, z away from the bag */
+const HOOK_FRONT=[[-3,0],[0,0],[4,4.4],[11.8,4.4],[11.8,1.6],[9.3,1.6],[9.3,0.4],[14.8,0.4],[14.8,7.9],[3.5,7.9],[-0.5,4],[-3,4]];
+const HOOK_BARS=[[-10.5,-6.5],[-16.5,-14]];
+const CATCH_BARS=[[12.5,15.5],[19,23],[26.5,29]];
+function view(ox,oy,s,rot=0,cx=0,cz=0){
+  const r=rot*Math.PI/180,c=Math.cos(r),n=Math.sin(r);
+  return ([y,z])=>{const yy=y-cx,zz=z-cz;const Y=cx+yy*c-zz*n,Z=cz+yy*n+zz*c;return [ox+Y*s,oy-Z*s]};
+}
+const poly=(v,pts,a=part)=>`<polygon points="${pts.map(p=>v(p).map(q=>q.toFixed(1)).join(',')).join(' ')}" ${a}/>`;
+const rect=(v,y0,y1,z0,z1,a=part)=>poly(v,[[y0,z0],[y1,z0],[y1,z1],[y0,z1]],a);
+function hook(v){
+  let o=poly(v,HOOK_FRONT);
+  HOOK_BARS.forEach(([a,b])=>o+=rect(v,a,b,0,4));
+  for(let k=0;k<3;k++){const y=-10.5+(k+.5)*4/3;o+=poly(v,[[y-.6,4],[y+.6,4],[y,4.6]])}
+  return o;
+}
+function catchPlate(v,y0){
+  let o=rect(v,y0,y0+4.5,2,4);
+  CATCH_BARS.forEach(([a,b])=>o+=rect(v,y0+a,y0+b,0,4));
+  return o;
+}
+const path=(v,pts,w=9,col='var(--strap)')=>`<polyline points="${pts.map(p=>v(p).map(q=>q.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const bag=(x0,x1,y)=>{let o=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" ${L}/>`;for(let x=x0+6;x<x1;x+=14)o+=`<line x1="${x}" y1="${y}" x2="${x-8}" y2="${y+9}" stroke="var(--soft)" stroke-width="1.4"/>`;return o};
+const arrow=(x1,y1,x2,y2,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}" fill="var(--ink)"/>`};
+const num=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" ${L}/><text x="${x}" y="${y+6}" text-anchor="middle">${t}</text>`;
+const tick=(x,y,ok)=>`<circle cx="${x}" cy="${y}" r="17" fill="${ok?'var(--ok)':'var(--no)'}"/>`+(ok?`<polyline points="${x-8},${y} ${x-2},${y+6} ${x+9},${y-7}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M${x-7} ${y-7}L${x+7} ${y+7}M${x+7} ${y-7}L${x-7} ${y+7}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`);
+const lab=(x,y,t,anchor='middle')=>`<text class="lab" x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+
+/* top views (mm, x across, y along); s px/mm */
+function hookTop(ox,oy,s){
+  let o=`<rect x="${ox-16.5*s}" y="${oy-16.5*s}" width="${33*s}" height="${31.3*s}" rx="${1.2*s}" ${part}/>`;
+  [[-6.5,-3],[-14,-10.5]].forEach(([a,b])=>o+=`<rect x="${ox-13.2*s}" y="${oy+a*s}" width="${26.4*s}" height="${(b-a)*s}" fill="var(--bg)" ${L}/>`);
+  for(let k=0;k<3;k++){const y=oy+(-10.5+(k+.5)*4/3)*s;o+=`<line x1="${ox-13.2*s}" y1="${y}" x2="${ox+13.2*s}" y2="${y}" stroke="var(--soft)" stroke-width="1.4"/>`}
+  o+=`<line x1="${ox-16.5*s}" y1="${oy+4*s}" x2="${ox+16.5*s}" y2="${oy+4*s}" stroke="var(--soft)" stroke-width="1.4"/><line x1="${ox-16.5*s}" y1="${oy+11.8*s}" x2="${ox+16.5*s}" y2="${oy+11.8*s}" stroke="var(--soft)" stroke-width="1.4"/>`;
+  return o;
+}
+function catchTop(ox,oy,s){
+  let o=`<rect x="${ox-20.1*s}" y="${oy}" width="${40.2*s}" height="${29*s}" rx="${1.2*s}" ${part}/>`;
+  o+=`<rect x="${ox-17.1*s}" y="${oy+4.5*s}" width="${34.2*s}" height="${8*s}" fill="var(--bg)" ${L}/>`;
+  [[15.5,19],[23,26.5]].forEach(([a,b])=>o+=`<rect x="${ox-13.2*s}" y="${oy+a*s}" width="${26.4*s}" height="${(b-a)*s}" fill="var(--bg)" ${L}/>`);
+  return o;
+}
+function oldMale(ox,oy,s,broken){
+  let o=`<path d="M${ox-16*s} ${oy+14*s}V${oy}H${ox+16*s}V${oy+14*s}" fill="var(--part)" ${L}/>`;
+  o+=`<rect x="${ox-11*s}" y="${oy+3*s}" width="${22*s}" height="${4*s}" fill="var(--bg)" ${L}/>`;
+  if(broken)o+=`<rect x="${ox-16.5*s}" y="${oy+7*s}" width="${5.2*s}" height="${3.5*s}" fill="var(--bg)" stroke="none"/><path d="M${ox-16*s} ${oy+7*s}l${2*s} ${1*s}l${-1*s} ${1.2*s}l${2.2*s} ${1.3*s}" fill="none" stroke="var(--no)" stroke-width="2.5"/>`;
+  [-9,9].forEach(x=>o+=`<rect x="${ox+(x-2)*s}" y="${oy+14*s}" width="${4*s}" height="${16*s}" rx="${1*s}" ${part}/>`);
+  return o;
+}
+function oldFemale(ox,oy,s){
+  let o=`<rect x="${ox-16*s}" y="${oy}" width="${32*s}" height="${26*s}" rx="${2*s}" ${part}/>`;
+  [-1,1].forEach(k=>o+=`<ellipse cx="${ox+k*13.3*s}" cy="${oy+11*s}" rx="${1.4*s}" ry="${3*s}" fill="var(--bg)" ${L}/>`);
+  o+=`<rect x="${ox-11*s}" y="${oy+19*s}" width="${22*s}" height="${3*s}" fill="var(--bg)" ${L}/>`;
+  for(let x=-10;x<=10;x+=2.5)o+=`<line x1="${ox+x*s}" y1="${oy+22.5*s}" x2="${ox+x*s}" y2="${oy+25*s}" stroke="var(--soft)" stroke-width="1.4"/>`;
+  return o;
+}
+
+/* side-view scene helper: parts sit on the bag (z = 0 is the bag surface + strap) */
+const STRAP_Z=-1.6, BAGZ=-2.6;
+function scene(ox,oy,s,x0,x1){return {v:view(ox,oy,s),bagLine:bag(x0,x1,oy-BAGZ*s)}}
+const hookFlipped=v=>hook(p=>v([p[0],4-p[1]]));
+const strapV=(x,y0,y1,w=34)=>`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="var(--strap)" stroke-width="${w}"/>`;
+
+/* parts box */
+$('parts').innerHTML=
+ `<figure><svg viewBox="0 0 120 100"><g>${hookTop(60,48,2.6)}</g></svg><b>1×</b><small>G-hook</small></figure>`+
+ `<figure><svg viewBox="0 0 120 100"><g>${catchTop(60,16,2.4)}</g></svg><b>1×</b><small>catch plate</small></figure>`+
+ `<figure><svg viewBox="0 0 120 100"><path d="M28 92 Q60 22 92 92" fill="none" stroke="var(--strap)" stroke-width="14" stroke-linecap="round"/><circle cx="60" cy="30" r="12" fill="var(--bg)" ${L}/></svg><b>2×</b><small>hands</small></figure>`;
+
+/* 1 unclip: closed buckle -> squeeze -> apart */
+$('s1').innerHTML=
+ strapV(140,0,50)+strapV(140,180,220)+`<g>${oldMale(140,48,3.2,false)}${oldFemale(140,96,3.2)}</g>`+
+ arrow(70,131,96,131)+arrow(210,131,184,131)+lab(40,112,'squeeze','start')+
+ strapV(370,0,24)+`<g>${oldMale(370,22,3.2,false)}</g>`+arrow(370,124,370,104)+
+ strapV(370,200,220)+`<g>${oldFemale(370,124,3)}</g>`+arrow(430,150,430,176)+lab(446,140,'pull','start');
+
+/* 2 old top piece off */
+$('s2a').innerHTML=strapV(120,0,40,40)+`<g>${oldMale(120,38,4.4,true)}</g>`+arrow(48,74,8,74)+lab(120,192,'out through the break');
+$('s2b').innerHTML=`<rect x="60" y="96" width="120" height="30" fill="var(--strap)"/>`+
+ `<path d="M98 70 l44 80 M142 70 l-44 80" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`+
+ `<circle cx="92" cy="160" r="10" fill="none" ${L}/><circle cx="148" cy="160" r="10" fill="none" ${L}/>`+tick(200,40,false)+lab(120,192,'never cut the strap');
+
+/* 3 old bottom piece off: side view of its ladder, strap path reversed */
+{const {v,bagLine}=scene(150,108,9,20,470);let o=bagLine;
+ o+=rect(v,0,3,0,4)+rect(v,6.5,10.5,0,4)+rect(v,14,16.5,0,4);
+ o+=path(v,[[34,STRAP_Z],[4.75,STRAP_Z],[4.75,4.9],[12.25,4.9],[12.25,-0.8],[30,-0.8]],8);
+ const p=v([12.25,6]),q=v([8.5,6]),r=v([4.75,6]);
+ o+=num(p[0],p[1]-22,'1')+num(q[0],q[1]-22,'2')+num(r[0],r[1]-22,'3')+arrow(390,92,450,92)+lab(420,72,'pull the end out')+lab(36,196,'old bottom piece, side view','start');
+ $('s3').innerHTML=o;}
+
+/* 4 which goes where: front of the bag */
+$('s4').innerHTML=`<rect x="40" y="34" width="250" height="252" rx="16" fill="var(--bg)" ${L}/>`+
+ `<path d="M34 54 q131 -30 262 0" fill="none" ${L}/><path d="M34 70 q131 -30 262 0" fill="none" stroke="var(--soft)" stroke-width="1.6"/>`+
+ strapV(165,40,96,30)+strapV(165,228,286,30)+
+ `<g>${hookTop(165,118,2.3)}</g><g>${catchTop(165,168,2.1)}</g>`+
+ `<line x1="214" y1="118" x2="306" y2="104" stroke="var(--soft)" stroke-width="1.4"/><line x1="212" y1="196" x2="306" y2="206" stroke="var(--soft)" stroke-width="1.4"/>`+
+ lab(312,100,'top strap','start')+lab(312,122,'G-hook, hook down','start')+lab(312,202,'bottom strap','start')+lab(312,224,'plate, window up','start');
+
+/* 5 thread the G-hook (roll-top side on the left) */
+{const {v,bagLine}=scene(268,104,8.6,16,470);let o=bagLine;
+ o+=path(v,[[-28,STRAP_Z],[-4.75,STRAP_Z],[-4.75,4.9],[-12.25,4.9],[-12.25,-0.8],[-28,-0.8]],8)+hook(v);
+ const a=v([-4.75,-0.4]),b=v([-8.5,5]),c=v([-12.25,-0.4]);
+ o+=num(a[0]+22,a[1]+4,'1')+num(b[0],b[1]-26,'2')+num(c[0]-22,c[1]+4,'3');
+ o+=arrow(74,176,24,176)+lab(52,200,'pull the end')+lab(v([8,8])[0],v([8,8])[1]-14,'hook')+lab(70,40,'← roll-top','start');
+ $('s5').innerHTML=o;}
+
+/* 6 thread the catch plate (bag bottom on the right) */
+{const {v,bagLine}=scene(110,104,8.6,10,470);let o=bagLine;
+ o+=path(v,[[44,STRAP_Z],[17.25,STRAP_Z],[17.25,4.9],[24.75,4.9],[24.75,-0.8],[44,-0.8]],8)+catchPlate(v,0);
+ const a=v([17.25,-0.4]),b=v([21,5]),c=v([24.75,-0.4]);
+ o+=num(a[0]-22,a[1]+4,'1')+num(b[0],b[1]-26,'2')+num(c[0]+22,c[1]+4,'3');
+ o+=arrow(404,176,454,176)+lab(428,200,'pull the end')+lab(v([8.5,4])[0],v([8.5,4])[1]-16,'window')+lab(420,40,'bag bottom →','end');
+ $('s6').innerHTML=o;}
+
+/* 7 roll the top */
+$('s7').innerHTML=`<path d="M120 210 v-112 h240 v112" fill="none" ${L}/>`+
+ `<rect x="112" y="76" width="256" height="22" rx="6" fill="var(--part)" ${L}/><rect x="112" y="54" width="256" height="22" rx="6" fill="var(--part)" ${L}/><rect x="112" y="32" width="256" height="22" rx="6" fill="var(--part)" ${L}/>`+
+ `<path d="M392 34 a34 34 0 1 1 -4 60" fill="none" stroke="var(--ink)" stroke-width="3"/><polygon points="386,100 400,90 397,108" fill="var(--ink)"/><text x="410" y="160">3×</text>`;
+
+/* 8 hook on: (a) tip into the window, (b) flat and pulled tight */
+{const {v,bagLine}=scene(96,120,4.6,6,236);
+ const tv=view(96,120,4.6,-24,14.8,0.4);
+ $('s8a').innerHTML=bagLine+catchPlate(v,7)+hook(tv)+arrow(150,36,168,62)+lab(120,192,'tip into the window');}
+{const {v,bagLine}=scene(96,120,4.6,6,236);
+ $('s8b').innerHTML=bagLine+path(v,[[-22,STRAP_Z],[-4.75,STRAP_Z]],5)+catchPlate(v,7)+hook(v)+arrow(36,92,6,92)+tick(212,38,true)+lab(120,192,'pull tight');}
+
+/* 9 check: right way vs flipped */
+{const {v,bagLine}=scene(100,116,4.6,6,236);$('s9a').innerHTML=bagLine+catchPlate(v,7)+hook(v)+tick(212,36,true)+lab(120,182,'ridges and hump face you');}
+{const {v,bagLine}=scene(100,116,4.6,6,236);$('s9b').innerHTML=bagLine+catchPlate(v,7)+hookFlipped(v)+tick(212,36,false)+lab(120,182,'flipped: it won’t catch');}
+
+/* 10 open: push 3 mm toward the plate, then lift */
+{const {v,bagLine}=scene(170,150,7.6,20,470);
+ const ghost=hook(v).replace(/fill="var\(--part\)"/g,'fill="none"').replace(/stroke="var\(--ink\)"/g,'stroke="var(--rule)"');
+ $('s10').innerHTML=bagLine+catchPlate(v,7)+ghost+hook(view(170+3*7.6,150-9*7.6,7.6))+
+  arrow(14,196,50,196)+lab(60,201,'3 mm','start')+arrow(300,96,300,46)+lab(314,76,'lift','start');}
+}
+</script>
