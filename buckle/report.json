@@ -1,0 +1,18 @@
+{
+  "25mm": [
+    "male [32.5, 44.5, 4.6] mm, female [32.5, 47.0, 7.6] mm, both watertight, one body, flat on the bed, survive float32",
+    "no feature thinner than 0.8 mm in any layer of the buckle bodies",
+    "snap: bent arms slide home, relaxed teeth block the way in (it must click), latched male pulls out at most 0.35 mm before the teeth catch; squeezed it releases straight out",
+    "spring arms: bending strain 1.24 % per click (PLA ok below ~1.5 %, PETG ~3 %)",
+    "webbing slots 26.0 x 3.5 mm on both ends (for 25 mm strap, up to ~1.5 mm thick, doubled)",
+    "female prints without supports: longest bridge 9.2 mm (cavity roof), 7.1 mm (window tops)"
+  ],
+  "20mm": [
+    "male [27.5, 44.5, 4.6] mm, female [27.5, 47.0, 7.6] mm, both watertight, one body, flat on the bed, survive float32",
+    "no feature thinner than 0.8 mm in any layer of the buckle bodies",
+    "snap: bent arms slide home, relaxed teeth block the way in (it must click), latched male pulls out at most 0.35 mm before the teeth catch; squeezed it releases straight out",
+    "spring arms: bending strain 1.24 % per click (PLA ok below ~1.5 %, PETG ~3 %)",
+    "webbing slots 21.0 x 3.5 mm on both ends (for 20 mm strap, up to ~1.5 mm thick, doubled)",
+    "female prints without supports: longest bridge 6.8 mm (cavity roof), 7.1 mm (window tops)"
+  ]
+}
