@@ -1,21 +1,21 @@
 import type { EngineInterface, Register, ThemeResult, ThemeSetArgs, ThemeMessageRule } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
-import { BLINK } from './scene'
+import { SKY } from './scene'
 
-// The still wallpaper is the same portrait with the blink animation taken out.
-// (The old traced ground was over the app's 100,000-character backdrop limit,
-// so the app refused the whole theme.)
-const STILL_PORTRAIT = BLINK.replace(/<style>[\s\S]*?<\/style>/, '')
+// The still wallpaper is the same sky with the animation taken out: the
+// clouds and the flock stay where they start. (Keep the scene under the app's
+// 128 KiB backdrop limit, or the app refuses the whole theme.)
+const STILL_SKY = SKY.replace(/<style>[\s\S]*?<\/style>/, '')
 
 // Frost on the bottom bar alone. The app's own glass frosts every panel at
 // once, the conversation column included, so it is turned off below and the
-// wallpaper carries its own frost instead: the portrait once, sharp, and a
+// wallpaper carries its own frost instead: the sky once, sharp, and a
 // blurred, light-veiled copy of it masked to a strip along the foot of the
 // window, where the bar sits. The outer svg has no viewBox so its units are
 // the window's points, and the strip stays BAR tall on any screen. Above it
 // the frost fades in over FADE points on an eased gradient, so the sharp
-// portrait melts into the bar instead of stopping at a line.
+// sky melts into the bar instead of stopping at a line.
 const BAR = 120
 const FADE = 110
 
@@ -30,8 +30,8 @@ function fadeStops(): string {
   return stops.join('') + '<stop offset="1" stop-color="#fff"/>'
 }
 
-function frostBar(portrait: string): string {
-  const inner = portrait.replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg id="lh-pic" width="100%" height="100%" ')
+function frostBar(picture: string): string {
+  const inner = picture.replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg id="lh-pic" width="100%" height="100%" ')
   const total = BAR + FADE
 
   return (
@@ -50,18 +50,18 @@ function frostBar(portrait: string): string {
   )
 }
 
-const BLINK_SCENE = frostBar(BLINK)
-const STILL = frostBar(STILL_PORTRAIT)
+const SKY_SCENE = frostBar(SKY)
+const STILL = frostBar(STILL_SKY)
 
-// The phone gets the portrait alone. The frosted wrapper above has no viewBox
+// The phone gets the sky alone. The frosted wrapper above has no viewBox
 // (its units are the window's points), so it has no size or shape of its own:
 // the mobile app sizes an Svg from its markup, got a 300 by 150 box, and drew
-// a blurred strip or nothing. The portrait keeps its own viewBox and
+// a blurred strip or nothing. The sky keeps its own viewBox and
 // preserveAspectRatio slice, so it fills the phone at any size. The phone's
 // glass has no blur to lose, and one copy of the picture with no full-screen
 // filter is lighter on its GPU.
-const PHONE_BLINK = BLINK
-const PHONE_STILL = STILL_PORTRAIT
+const PHONE_SKY = SKY
+const PHONE_STILL = STILL_SKY
 
 // The Last Horizon palette: near-black, bone white, dusty rose, faded teal.
 // The blacks are warmed to the portrait's own shadow browns, so the app's
@@ -109,7 +109,7 @@ const GLASS = { blur: 0, opacity: 0 }
 const BASE: ThemeSetArgs = {
   colors: theme,
   overrideColorScheme: 'dark',
-  backdrop: { scene: 'blink', glass: GLASS },
+  backdrop: { scene: 'sky', glass: GLASS },
 }
 
 const LOOK: ThemeSetArgs = {
@@ -123,7 +123,7 @@ const LOOK: ThemeSetArgs = {
   },
 }
 
-const BLINKING: ThemeSetArgs = { ...LOOK, backdrop: { scene: 'blink', glass: GLASS } }
+const MOVING: ThemeSetArgs = { ...LOOK, backdrop: { scene: 'sky', glass: GLASS } }
 
 
 
@@ -143,7 +143,7 @@ async function report($: EngineInterface, look: ThemeSetArgs, done: string): Pro
 
 async function putUp($: EngineInterface) {
   try {
-    await $.theme.set(BLINKING)
+    await $.theme.set(MOVING)
   } catch (error) {
     $.ui.toast(`Last Horizon: background refused: ${String(error)}`)
   }
@@ -156,40 +156,40 @@ export const register: Register = on => {
     if (unpainted !== undefined) {
       $.ui.toast(unpainted)
     }
-    await $.command.register({ name: 'blink', description: 'Last Horizon: the animated wallpaper, eyes opening and closing' })
+    await $.command.register({ name: 'sky', description: 'Last Horizon: the moving sky, drifting clouds and birds' })
     await $.command.register({ name: 'still', description: 'Last Horizon: the still wallpaper' })
-    // The blinking wallpaper is always on: every session start, reconnect, app
+    // The moving sky is always on: every session start, reconnect, app
     // reload or resume puts it back. /still only lasts until the next one.
-    await $.store.set('wallpaper', 'blink')
+    await $.store.set('wallpaper', 'sky')
     await putUp($)
 
     return next(e)
   })
 
   // In a cloud session the app connects after session.start, so a theme set
-  // there can reach no one. Put the blinking wallpaper up again each time the
-  // desktop or mobile app attaches, so nobody has to type /blink.
+  // there can reach no one. Put the moving sky up again each time the
+  // desktop or mobile app attaches, so nobody has to type /sky.
   on('session.attach', async ($, e, next) => {
     const result = await next(e)
 
     if (e.surface === 'desktop' || e.surface === 'mobile') {
-      await $.store.set('wallpaper', 'blink')
+      await $.store.set('wallpaper', 'sky')
       await putUp($)
     }
 
     return result
   })
 
-  on('command.run', { command: 'blink' }, async $ => {
-    await $.store.set('wallpaper', 'blink')
+  on('command.run', { command: 'sky' }, async $ => {
+    await $.store.set('wallpaper', 'sky')
 
-    return { text: await report($, BLINKING, 'Last Horizon: blinking wallpaper on. If it does not appear, run /still.') }
+    return { text: await report($, MOVING, 'Last Horizon: moving sky on. If it does not appear, run /still.') }
   })
 
   on('command.run', { command: 'still' }, async $ => {
     const still: ThemeSetArgs = { ...LOOK, backdrop: { scene: 'still', glass: GLASS } }
 
-    return { text: await report($, still, 'Last Horizon: still wallpaper on until this session reconnects; blinking comes back after that.') }
+    return { text: await report($, still, 'Last Horizon: still sky on until this session reconnects; the moving sky comes back after that.') }
   })
 
   // Last Horizon stays on. Another plugin that replaces or clears the theme
@@ -219,9 +219,9 @@ export const register: Register = on => {
     const phone = e.surface === 'mobile'
 
     if (e.props.scene !== 'still') {
-      return <Svg source={phone ? PHONE_BLINK : BLINK_SCENE} alt="A pastel painted close-up of a face looking up into dawn light, eyes softly opening and closing" isInteractive />
+      return <Svg source={phone ? PHONE_SKY : SKY_SCENE} alt="A pastel dawn sky: the sun glowing through drifting clouds over hills and a lone tree, with birds flying past" isInteractive />
     }
 
-    return <Svg source={phone ? PHONE_STILL : STILL} alt="A pastel painted close-up of a face looking up into dawn light" isInteractive />
+    return <Svg source={phone ? PHONE_STILL : STILL} alt="A pastel dawn sky: the sun glowing through clouds over hills and a lone tree, with a flock of birds" isInteractive />
   })
 }
