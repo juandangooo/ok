@@ -516,17 +516,17 @@ def main():
 
 
 def write_3mf(path, meshes):
-    """One object made of colored parts, so slicers load it as a multi-part
-    object (Bambu Studio / OrcaSlicer / PrusaSlicer) ready for filament
-    assignment."""
+    """One object made of colored parts. Colors use the 3MF materials
+    extension (m:colorgroup) and are set on every triangle (pid/p1), which is
+    what Bambu Studio and OrcaSlicer read from a 3MF made outside Bambu
+    Studio: on import they offer to map each color to a filament."""
     cols = list(meshes)
-    mats = "".join(
-        f'<base name="{escape(COLORS[c][0])}" displaycolor="{COLORS[c][1]}FF"/>' for c in cols)
+    mats = "".join(f'<m:color color="{COLORS[c][1]}FF"/>' for c in cols)
     objs = []
     for i, c in enumerate(cols):
         m = meshes[c]
         vs = "".join(f'<vertex x="{x:.4f}" y="{y:.4f}" z="{z:.4f}"/>' for x, y, z in m.vertices)
-        ts = "".join(f'<triangle v1="{a}" v2="{b}" v3="{d}"/>' for a, b, d in m.faces)
+        ts = "".join(f'<triangle v1="{a}" v2="{b}" v3="{d}" pid="1" p1="{i}"/>' for a, b, d in m.faces)
         objs.append(
             f'<object id="{i + 2}" name="{escape(COLORS[c][0])}" type="model" pid="1" pindex="{i}">'
             f'<mesh><vertices>{vs}</vertices><triangles>{ts}</triangles></mesh></object>')
@@ -535,10 +535,11 @@ def write_3mf(path, meshes):
     model = (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<model unit="millimeter" xml:lang="en-US" '
-        'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">'
+        'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+        'xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02">'
         '<metadata name="Title">Grinch Jeep Duck</metadata>'
         '<resources>'
-        f'<basematerials id="1">{mats}</basematerials>'
+        f'<m:colorgroup id="1">{mats}</m:colorgroup>'
         + "".join(objs) +
         f'<object id="{asm_id}" name="Grinch Jeep Duck" type="model"><components>{comps}</components></object>'
         '</resources>'

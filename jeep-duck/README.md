@@ -37,6 +37,14 @@ Size: **59 × 48 × 62 mm** (about 2.4 in tall), which is classic Jeep-duck size
 
 **Only 4 slots?** Load lime green, red, white and black. Set the brows to black, and set the face, hood eyes and beak to white, then paint those yellow and orange.
 
+## Opening it in Bambu Studio / OrcaSlicer
+
+1. Open `grinch_jeep_duck_multicolor.3mf`. Bambu Studio shows "not from Bambu Lab, load geometry data and color data only". That's expected.
+2. A color-mapping window opens with the model's 7 colors. Match each color to a filament, or let it add new filaments for them. Two colors can share one filament (for example dark green → black).
+3. To add filament slots by hand, click **+** next to *Project Filaments*. To change a part's filament afterwards, open the **Objects** tab, expand *Grinch Jeep Duck* and set the filament number next to each part (they're named by color).
+
+A P2S with one AMS has 4 slots. Printing all 7 colors needs a second AMS (or AMS 2 Pro / HT units). With 4 slots, map to lime green, red, white and black, and paint the yellow and orange details afterwards.
+
 ## Print settings
 
 - **Orientation:** flat bottom on the bed, as exported.
