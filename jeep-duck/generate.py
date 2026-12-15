@@ -22,12 +22,12 @@ Units: millimetres. Total height is about 66 mm.
 """
 import os
 import sys
-import zipfile
-from xml.sax.saxutils import escape
 
 import numpy as np
 import trimesh
 import manifold3d as mf
+
+from threemf import write_3mf, write_four_color_variants
 from skimage.measure import marching_cubes
 from scipy.ndimage import map_coordinates
 
@@ -510,57 +510,10 @@ def main():
         m.export(os.path.join(OUT, "parts", f"{col}.stl"))
         print(f"  {col}: {len(m.faces)} tris, {len(bits)} piece(s), vol={m.volume:.0f} mm^3", flush=True)
 
-    write_3mf(os.path.join(OUT, "grinch_jeep_duck_multicolor.3mf"), meshes)
+    write_3mf(os.path.join(OUT, "grinch_jeep_duck_multicolor.3mf"), meshes, COLORS)
+    write_four_color_variants(OUT, meshes, COLORS)
 
     print("done", flush=True)
-
-
-def write_3mf(path, meshes):
-    """One object made of colored parts. Colors use the 3MF materials
-    extension (m:colorgroup) and are set on every triangle (pid/p1), which is
-    what Bambu Studio and OrcaSlicer read from a 3MF made outside Bambu
-    Studio: on import they offer to map each color to a filament."""
-    cols = list(meshes)
-    mats = "".join(f'<m:color color="{COLORS[c][1]}FF"/>' for c in cols)
-    objs = []
-    for i, c in enumerate(cols):
-        m = meshes[c]
-        vs = "".join(f'<vertex x="{x:.4f}" y="{y:.4f}" z="{z:.4f}"/>' for x, y, z in m.vertices)
-        ts = "".join(f'<triangle v1="{a}" v2="{b}" v3="{d}" pid="1" p1="{i}"/>' for a, b, d in m.faces)
-        objs.append(
-            f'<object id="{i + 2}" name="{escape(COLORS[c][0])}" type="model" pid="1" pindex="{i}">'
-            f'<mesh><vertices>{vs}</vertices><triangles>{ts}</triangles></mesh></object>')
-    comps = "".join(f'<component objectid="{i + 2}"/>' for i in range(len(cols)))
-    asm_id = len(cols) + 2
-    model = (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        '<model unit="millimeter" xml:lang="en-US" '
-        'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
-        'xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02">'
-        '<metadata name="Title">Grinch Jeep Duck</metadata>'
-        '<resources>'
-        f'<m:colorgroup id="1">{mats}</m:colorgroup>'
-        + "".join(objs) +
-        f'<object id="{asm_id}" name="Grinch Jeep Duck" type="model"><components>{comps}</components></object>'
-        '</resources>'
-        f'<build><item objectid="{asm_id}" transform="1 0 0 0 1 0 0 0 1 100 100 0"/></build>'
-        '</model>')
-    ctypes = (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-        '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>'
-        '</Types>')
-    rels = (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-        '<Relationship Target="/3D/3dmodel.model" Id="rel0" '
-        'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>'
-        '</Relationships>')
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml", ctypes)
-        z.writestr("_rels/.rels", rels)
-        z.writestr("3D/3dmodel.model", model)
 
 
 if __name__ == "__main__":

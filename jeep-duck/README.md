@@ -43,7 +43,20 @@ Size: **59 × 48 × 62 mm** (about 2.4 in tall), which is classic Jeep-duck size
 2. A color-mapping window opens with the model's 7 colors. Match each color to a filament, or let it add new filaments for them. Two colors can share one filament (for example dark green → black).
 3. To add filament slots by hand, click **+** next to *Project Filaments*. To change a part's filament afterwards, open the **Objects** tab, expand *Grinch Jeep Duck* and set the filament number next to each part (they're named by color).
 
-A P2S with one AMS has 4 slots. Printing all 7 colors needs a second AMS (or AMS 2 Pro / HT units). With 4 slots, map to lime green, red, white and black, and paint the yellow and orange details afterwards.
+### Single AMS (4 colors)
+
+A P2S with one AMS has 4 slots, so there are two ready-made 4-color files. Each of the 7 design colors is moved to the nearest available filament.
+
+| File | Filaments | What changes |
+|---|---|---|
+| `grinch_jeep_duck_4color_green_red_yellow_black.3mf` (**recommended**) | lime green, red, yellow, black | Keeps the yellow rubber-duck face and the Grinch's yellow eyes. The hat trim, pom-pom and wheel rim become gold/yellow, and the beak is red. |
+| `grinch_jeep_duck_4color_green_red_white_black.3mf` | lime green, red, white, black | Keeps the white Santa trim. The duck face and Grinch eyes become white, and the beak is red. |
+
+In both files the brows are black. Load the 4 filaments into the AMS and match them in the color-mapping window when you open the file.
+
+![4-color versions](preview_4color.png)
+
+Regenerate them from `out/parts` without rebuilding the model: `python3 make_4color.py`.
 
 ## Print settings
 
