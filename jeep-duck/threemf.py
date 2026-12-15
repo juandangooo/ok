@@ -16,8 +16,11 @@ def write_3mf(path, meshes, colors, title="Grinch Jeep Duck"):
     objs = []
     for i, c in enumerate(cols):
         m = meshes[c]
+        f = m.faces
+        # 3MF forbids triangles that repeat a vertex (slivers from merging)
+        f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
         vs = "".join(f'<vertex x="{x:.4f}" y="{y:.4f}" z="{z:.4f}"/>' for x, y, z in m.vertices)
-        ts = "".join(f'<triangle v1="{a}" v2="{b}" v3="{d}" pid="1" p1="{i}"/>' for a, b, d in m.faces)
+        ts = "".join(f'<triangle v1="{a}" v2="{b}" v3="{d}" pid="1" p1="{i}"/>' for a, b, d in f)
         objs.append(
             f'<object id="{i + 2}" name="{escape(colors[c][0])}" type="model" pid="1" pindex="{i}">'
             f'<mesh><vertices>{vs}</vertices><triangles>{ts}</triangles></mesh></object>')
