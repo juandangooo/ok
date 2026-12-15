@@ -31,9 +31,9 @@ Size: **59 × 48 × 62 mm** (about 2.4 in tall), which is classic Jeep-duck size
 | Brows | Dark green (or black) |
 | Duck face + Grinch eyes | Yellow |
 | Beak | Orange |
-| Duck eyes, Grinch pupils, Grinch nose, tire | Black |
+| Duck eyes, Grinch pupils, Grinch nose, tire and wheel | Black |
 | Hat | Red |
-| Hat trim, pom-pom, wheel rim | White |
+| Hat trim, pom-pom | White |
 
 **Only 4 slots?** Load lime green, red, white and black. Set the brows to black, and set the face, hood eyes and beak to white, then paint those yellow and orange.
 
@@ -49,7 +49,7 @@ A P2S with one AMS has 4 slots, so there are two ready-made 4-color files. Each 
 
 | File | Filaments | What changes |
 |---|---|---|
-| `grinch_jeep_duck_4color_green_red_yellow_black.3mf` (**recommended**) | lime green, red, yellow, black | Keeps the yellow rubber-duck face and the Grinch's yellow eyes. The hat trim, pom-pom and wheel rim become gold/yellow, and the beak is red. |
+| `grinch_jeep_duck_4color_green_red_yellow_black.3mf` (**recommended**) | lime green, red, yellow, black | Keeps the yellow rubber-duck face and the Grinch's yellow eyes. The hat trim and pom-pom become gold/yellow, and the beak is red. |
 | `grinch_jeep_duck_4color_green_red_white_black.3mf` | lime green, red, white, black | Keeps the white Santa trim. The duck face and Grinch eyes become white, and the beak is red. |
 
 In both files the brows are black. Load the 4 filaments into the AMS and match them in the color-mapping window when you open the file.
@@ -58,10 +58,22 @@ In both files the brows are black. Load the 4 filaments into the AMS and match t
 
 Regenerate them from `out/parts` without rebuilding the model: `python3 make_4color.py`.
 
+## Why does it take so long? (print time)
+
+A multi-color print spends most of its time swapping filament, not printing. Each layer that has *n* colors costs *n − 1* AMS swaps. Each swap takes over a minute and flushes filament into the prime tower. This duck has color details from the beak to the hat tip, so the 4-color files need about **450 swaps at 0.2 mm layers** (the 7-color file needs about 510). The duck itself is only about 26 g of plastic.
+
+Ways to cut it down:
+- **Print several ducks at once.** Swaps happen per layer, not per duck, so 4–6 ducks on one plate take barely longer than one. That's ideal for Jeep ducking.
+- **Lower the flushing.** Click *Purging volumes* (next to Project Filaments) and set the multiplier to about 0.6–0.7. Under Others, turn on *Flush into objects' infill*.
+- **Thicker layers.** At 0.24 mm the print has about 20 % fewer layers, so about 20 % fewer swaps, at the cost of some fur detail.
+- **Print in one color and paint.** `grinch_jeep_duck_single.stl` has no swaps at all.
+
+The wheel is black (a "steel wheel"), because a white rim cost about 60 more swaps.
+
 ## Print settings
 
 - **Orientation:** flat bottom on the bed, as exported.
-- **Supports:** yes, but tree/organic supports only, and only for the hat pom-pom, the hat tip and the underside of the beak. The bottom text and magnet pocket face the bed and print without supports.
+- **Supports:** turn them on (Bambu warns about floating regions without them). Use tree/organic supports only, and only for the hat pom-pom, the hat tip and the underside of the beak. The bottom text and magnet pocket face the bed and print without supports.
 - **Layer height:** 0.12 mm brings out the fur strands best. 0.16 mm is fine for a faster print.
 - **Walls:** 3. **Infill:** 15 % gyroid.
 - **Brim:** not needed. The base is a wide 29 × 23 mm flat oval.

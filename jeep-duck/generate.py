@@ -413,7 +413,7 @@ PARTS = [
     ("brows", darkgreen, "darkgreen"),
     ("hands", hands, "green"),
     ("pompom", pompom, "white"),
-    ("wheel", rimw, "white"),
+    ("wheel", rimw, "black"),  # black steel wheel: a white rim adds ~60 color swaps
     ("tire", tire, "black"),
     ("hat_trim", trim, "white"),
     ("costume", np.minimum.reduce([green, snout, furrow]), "green"),
@@ -503,8 +503,8 @@ def main():
         m = mesh_field(region[col])
         if col == "green":
             m = from_manifold(to_manifold(m) - cutter)
-        # drop marching-cubes specks smaller than 0.5 mm^3
-        bits = [b for b in m.split(only_watertight=False) if abs(b.volume) > 1.0]
+        # drop marching-cubes specks (a stray 1.6 mm^3 fleck costs ~10 color swaps)
+        bits = [b for b in m.split(only_watertight=False) if abs(b.volume) > 2.5]
         m = trimesh.util.concatenate(bits)
         meshes[col] = m
         m.export(os.path.join(OUT, "parts", f"{col}.stl"))
