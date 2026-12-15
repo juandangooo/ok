@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """
-"Grumpy Trail Duck": a Jeep-ducking rubber duck in a grumpy green holiday
-hoodie and a floppy Santa hat, with a spare tire on its back and magnet
+"Grinch Jeep Duck": a Jeep-ducking rubber duck dressed as the Grinch, with a
+slouchy Santa hat, with a spare tire on its back and magnet
 pockets underneath.
 
 The model is built from signed distance fields (SDFs), meshed with marching
 cubes, then the bottom is finished with exact boolean cuts (magnet pockets
 and engraved text).
 
+Grinch details kept front and center: shaggy fur, heavy-lidded scowl under
+bushy brows, snout with a little dark nose, long skinny arms with steepled
+fingers under the chin, and a slouchy Santa hat with fluffy trim.
+
 Outputs (in ./out):
-  grumpy_trail_duck_multicolor.3mf   one object, 7 colored parts (AMS / MMU)
-  grumpy_trail_duck_single.stl       one solid, print in one color and paint
+  grinch_jeep_duck_multicolor.3mf   one object, 7 colored parts (AMS / MMU)
+  grinch_jeep_duck_single.stl       one solid, print in one color and paint
   parts/<color>.stl                  each color part on its own
 
 Axes: +x is where the beak points, +y is the duck's left, +z is up.
@@ -25,6 +29,7 @@ import numpy as np
 import trimesh
 import manifold3d as mf
 from skimage.measure import marching_cubes
+from scipy.ndimage import map_coordinates
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
@@ -163,20 +168,12 @@ body = smin(body, ellipsoid(v(9, 0, 17), v(14, 14, 12)), 4.0)
 tail = ellipsoid(v(-21.5, 0, 28.5), v(7.5, 6.0, 11.0), rot_y(-38))
 body = smin(body, tail, 4.0)
 
-# wings, crisper blend so they read as a raised shape
-for s in (1, -1):
-    R = rot_z(s * 8) @ rot_x(s * -12) @ rot_y(-18)
-    wing = ellipsoid(v(-1.5, s * 16.5, 17), v(12.5, 3.6, 8.2), R)
-    # little feather tip at the back
-    tip = ellipsoid(v(-12, s * 17.0, 21), v(4.5, 2.6, 3.2), R)
-    body = smin(body, smin(wing, tip, 1.5), 1.2)
-
 # hood (the costume head) blended onto the body
 hood = sphere(HOOD_C, HOOD_R)
 green = smin(body, hood, 6.0)
 
 # face opening: elliptic tunnel along +x
-OPEN_ZC, OPEN_RY, OPEN_RZ = 36.5, 10.5, 10.6
+OPEN_ZC, OPEN_RY, OPEN_RZ = 35.4, 10.4, 10.0
 ell = (np.sqrt((Y / OPEN_RY) ** 2 + ((Z - OPEN_ZC) / OPEN_RZ) ** 2) - 1.0) * min(OPEN_RY, OPEN_RZ)
 opening = np.maximum(ell, 11.0 - X)
 green = np.maximum(green, -opening)
@@ -190,38 +187,112 @@ del xs_surf
 
 # fur tufts on top, on the side away from the hat
 print("tufts ...", flush=True)
-for d, bend, ln in [((0.25, -0.30, 0.92), (-2.5, -1.0, 0.0), 9.0),
-                    ((0.05, -0.55, 0.83), (-2.0, -2.5, -0.5), 8.0),
-                    ((0.48, -0.10, 0.87), (-3.0, 0.5, 0.0), 7.5)]:
+for d, bend, ln, r in [((0.10, -0.30, 0.95), (-3.5, -1.5, -1.0), 9.5, 1.7),
+                       ((-0.05, -0.55, 0.83), (-2.5, -3.0, -1.5), 8.0, 1.5),
+                       ((0.30, -0.12, 0.95), (-1.5, 2.0, -1.5), 7.0, 1.4),
+                       ((-0.25, -0.30, 0.92), (-3.5, 0.0, -1.0), 7.5, 1.4)]:
     base, n = on_sphere(HOOD_C, HOOD_R - 0.8, d)
-    mid = base + n * ln * 0.6
+    mid = base + n * ln * 0.75
     tip = base + n * ln + v(*bend)
-    green = smin(green, tube(base, mid, tip, 2.3, 0.55, n=16, k=0.6), 1.0)
+    green = smin(green, tube(base, mid, tip, r, 0.45, n=18, k=0.5), 1.0)
 
-# chest zipper groove and pull
-print("zipper ...", flush=True)
-groove = np.maximum.reduce([np.abs(Y) - 0.45, -0.7 - green, Z - 23.0, 5.0 - Z, 4.0 - X])
-green = np.maximum(green, -groove)
+# ---- helpers that place features on the costume surface
+def sample(field, pts):
+    pts = np.atleast_2d(np.asarray(pts, np.float32))
+    idx = [(pts[:, 0] - xs[0]) / H, (pts[:, 1] - ys[0]) / H, (pts[:, 2] - zs[0]) / H]
+    return map_coordinates(field, idx, order=1, mode="nearest")
 
-# find the chest surface at y=0, z=22 to hang the zipper pull
-def surface_x(z, y=0.0):
-    i_y = int(round((y - ys[0]) / H))
-    i_z = int(round((z - zs[0]) / H))
-    col = green[:, i_y, i_z]
-    inside = np.where(col < 0)[0]
-    return float(xs[inside.max()])
 
-zx = surface_x(21.5)
-pull = ellipsoid(v(zx + 0.5, 0, 20.5), v(0.9, 1.5, 3.0), rot_y(-12))
-green = smin(green, pull, 0.4)
+def project(field, p, center, offset):
+    """Push p along the ray from center until it sits `offset` mm outside
+    the surface of `field` (negative offset = sunk into it)."""
+    p, center = v(*p), v(*center)
+    d = unit(p - center)
+    ts = np.arange(0, 45, 0.05, dtype=np.float32)
+    vals = sample(field, center[None, :] + ts[:, None] * d[None, :])
+    inside = np.where(vals < 0)[0]
+    t = ts[inside.max()] if len(inside) else 0.0
+    return center + d * (t + offset)
+
+
+def tube_path(pts, r0, r1, n_per=10, k=0.6):
+    """Tapered tube through a polyline of points."""
+    pts = [v(*p) for p in pts]
+    seg = [np.linalg.norm(pts[i + 1] - pts[i]) for i in range(len(pts) - 1)]
+    total = sum(seg)
+    d, acc = None, 0.0
+    for i in range(len(pts) - 1):
+        for j in range(n_per + (i == len(pts) - 2)):
+            t = j / n_per
+            q = pts[i] + (pts[i + 1] - pts[i]) * t
+            r = r0 + (r1 - r0) * (acc + seg[i] * t) / total
+            sp = sphere(q, r)
+            d = sp if d is None else smin(d, sp, k)
+        acc += seg[i]
+    return d
+
+
+# ---- long skinny Grinch arms: down to the elbow, then up to the chin
+print("arms ...", flush=True)
+BODY_C = v(3, 0, 18)
+base_green = green.copy()
+for s_ in (1, -1):
+    path = [(-1, 15.5, 27), (-3, 18, 17), (3, 18.5, 9.5), (14, 14, 12), (20, 9.5, 17.5)]
+    path = [project(base_green, (x, s_ * y, z), BODY_C, 1.2) for x, y, z in path]
+    green = smin(green, tube_path(path, 3.3, 2.6, n_per=8, k=0.8), 1.2)
+
+# ---- shaggy fur: anisotropic ridged noise, strands hang downward
+print("fur ...", flush=True)
+rng = np.random.default_rng(1957)
+
+
+def noise(sh, sv, seed_shift=0):
+    nx = int((xs[-1] - xs[0]) / sh) + 6
+    ny = int((ys[-1] - ys[0]) / sh) + 6
+    nz = int((zs[-1] - zs[0]) / sv) + 6
+    g = rng.standard_normal((nx, ny, nz)).astype(np.float32)
+    out = np.empty(X.shape, np.float32)
+    for i in range(X.shape[0]):  # slab by slab to keep memory sane
+        out[i] = map_coordinates(
+            g, [(X[i] - xs[0]) / sh + 2, (Y[i] - ys[0]) / sh + 2, (Z[i] - zs[0]) / sv + 2],
+            order=3, mode="nearest")
+    return out
+
+
+strands = 1.0 - np.abs(noise(0.85, 5.5))          # sharp crests = long locks
+clumps = noise(2.4, 7.0)                           # gentle shaggy clumps
+FUR = 0.50 * np.clip(strands, 0, 1.2) + 0.12 * clumps
+# keep the Grinch face crisp and the base edge clean
+fc = HOOD_C + unit((0.64, 0.0, 0.73)) * HOOD_R
+dface = np.sqrt(((X - fc[0]) / 1.0) ** 2 + ((Y - fc[1]) / 1.25) ** 2 + ((Z - fc[2]) / 0.9) ** 2)
+FUR *= np.clip((dface - 7.5) / 4.0, 0.15, 1.0) * np.clip((Z - 1.0) / 4.0, 0.0, 1.0)
+del dface
+green = green - FUR
+del strands, clumps, base_green
+
+# ---- steepled fingers under the chin (the Grinch "scheming" pose)
+print("hands ...", flush=True)
+CHEST_C = v(4, 0, 22)
+hands = None
+for s_ in (1, -1):
+    palm_c = project(green, (21, s_ * 7.0, 18.5), CHEST_C, 0.6)
+    palm = ellipsoid(palm_c, v(2.0, 2.6, 3.0), rot_x(s_ * 25))
+    hands = palm if hands is None else np.minimum(hands, palm)
+    for i in range(4):
+        st = project(green, (21, s_ * 6.0, 19.0 + 1.15 * i), CHEST_C, 0.9)
+        kn = project(green, (21, s_ * 3.3, 21.0 + 1.55 * i), CHEST_C, 1.15 + 0.15 * i)
+        tip = project(green, (21, s_ * 0.55, 22.4 + 1.75 * i), CHEST_C, 1.0 + 0.2 * i)
+        f = tube_path([st, kn, tip], 1.05, 0.8, n_per=7, k=0.35)
+        f = smin(f, sphere(kn, 1.05), 0.3)  # knobbly knuckle
+        hands = smin(hands, f, 0.25)
 
 # ---- face (yellow) and its details
 print("face ...", flush=True)
-FACE_C, FACE_R = v(8.0, 0.0, 36.0), 12.8
+FACE_C, FACE_R = v(8.0, 0.0, 35.0), 12.5
 face = sphere(FACE_C, FACE_R)
 
-beak = smin(ellipsoid(v(22.2, 0, 33.4), v(6.2, 6.4, 2.5), rot_y(-6)),
-            ellipsoid(v(21.0, 0, 31.1), v(4.6, 4.8, 1.8), rot_y(4)), 1.0)
+beak = smin(ellipsoid(v(21.9, 0, 32.4), v(6.2, 6.4, 2.5), rot_y(-6)),
+            ellipsoid(v(20.7, 0, 30.1), v(4.6, 4.8, 1.8), rot_y(4)), 1.0)
 
 eyes = None
 for s in (1, -1):
@@ -229,49 +300,64 @@ for s in (1, -1):
     e = ellipsoid(p, v(1.4, 2.2, 2.7), frame(n))
     eyes = e if eyes is None else np.minimum(eyes, e)
 
-# ---- the grumpy costume face on the hood (yellow eyes, dark brows, nose)
-print("grumpy face ...", flush=True)
-heyes = pupils = brows = None
+# ---- the Grinch face on the hood (lidded yellow eyes, bushy brows, snout)
+print("grinch face ...", flush=True)
+heyes = pupils = brows = lids = None
 for s in (1, -1):
-    p, n = on_sphere(HOOD_C, HOOD_R - 0.45, (0.64, s * 0.37, 0.67))
+    p, n = on_sphere(HOOD_C, HOOD_R - 0.2, (0.60, s * 0.38, 0.70))
     F = frame(n)
-    he = ellipsoid(p, v(1.4, 4.1, 2.9), F)
-    # half-lidded: slice the top of the eye off with a tilted plane
     t1, t2 = F[:, 1], F[:, 2]
-    lid_n = unit(t2 + s * 0.35 * t1)  # tilted lid, lower toward the middle
-    lx, ly, lz = local(p + t2 * 0.75)
-    lid = lx * lid_n[0] + ly * lid_n[1] + lz * lid_n[2]
-    he = np.maximum(he, lid)
-    pp = p + n * 1.05 - t1 * s * 1.3 - t2 * 0.5  # side-eye toward the middle
-    pu = sphere(pp, 1.35)
+    he = ellipsoid(p, v(1.6, 4.6, 3.3), F @ rot_x(s * -14))
     heyes = he if heyes is None else np.minimum(heyes, he)
+    # heavy, flat upper lid sagging toward the nose: the Grinch scowl
+    lid_n = unit(t2 + s * 0.42 * t1)
+    lx, ly, lz = local(p - t2 * 0.15)
+    below = -(lx * lid_n[0] + ly * lid_n[1] + lz * lid_n[2])
+    ld = np.maximum(ellipsoid(p + n * 0.3, v(2.0, 5.1, 3.8), F @ rot_x(s * -14)), below)
+    lids = ld if lids is None else np.minimum(lids, ld)
+    # pupils tucked right under the lid, glancing sideways
+    pp = p + n * 1.15 - t1 * s * 1.1 - t2 * 0.55
+    pu = sphere(pp, 1.3)
     pupils = pu if pupils is None else np.minimum(pupils, pu)
 
-    # angry brow: inner end low, outer end high, bulged on the hood surface
-    a, _ = on_sphere(HOOD_C, HOOD_R + 0.2, (0.64, s * 0.09, 0.76))
-    b, _ = on_sphere(HOOD_C, HOOD_R + 0.2, (0.36, s * 0.60, 0.72))
-    mid = (a + b) / 2
-    mid = HOOD_C + unit(mid - HOOD_C) * (HOOD_R + 2.2)
-    br = tube(a, mid, b, 1.7, 1.0, n=16, k=0.5)
+    # thick bushy brow, low at the nose, flaring up and out with furry flicks
+    a_, _ = on_sphere(HOOD_C, HOOD_R + 0.3, (0.64, s * 0.09, 0.77))
+    m_, _ = on_sphere(HOOD_C, HOOD_R + 2.0, (0.50, s * 0.36, 0.79))
+    b_, _ = on_sphere(HOOD_C, HOOD_R + 0.6, (0.28, s * 0.64, 0.72))
+    br = tube(a_, m_, b_, 2.3, 1.6, n=18, k=0.5)
+    for j, (dz, dy) in enumerate([(2.2, 1.2), (1.4, 2.4), (2.6, -0.2)]):
+        root = b_ * 0.55 + m_ * 0.45
+        flick_tip = root + v(-0.6, s * dy, dz) + n * 0.4
+        br = smin(br, tube(root, (root + flick_tip) / 2 + v(0, 0, 0.3), flick_tip, 1.0, 0.35, n=10, k=0.3), 0.4)
     brows = br if brows is None else np.minimum(brows, br)
 
-np_, nn = on_sphere(HOOD_C, HOOD_R + 0.1, (0.74, 0.0, 0.67))
-nose = ellipsoid(np_, v(1.5, 2.4, 1.4), frame(nn))
-nose = smin(nose, sphere(np_ + nn * 0.5 + v(0, 0.9, 0), 0.7), 0.6)
-nose = smin(nose, sphere(np_ + nn * 0.5 - v(0, 0.9, 0), 0.7), 0.6)
-darkgreen = np.minimum(brows, nose)
+# furrowed bump between the brows
+furrow_p, furrow_n = on_sphere(HOOD_C, HOOD_R + 0.2, (0.62, 0.0, 0.78))
+furrow = ellipsoid(furrow_p, v(1.0, 1.3, 2.2), frame(furrow_n))
+
+# snout bump with a small dark nose on the end
+np_, nn = on_sphere(HOOD_C, HOOD_R + 1.3, (0.80, 0.0, 0.58))
+snout = ellipsoid(np_ - nn * 0.9, v(2.2, 3.6, 2.6), frame(nn))
+nose = ellipsoid(np_ + nn * 0.85, v(1.2, 1.7, 1.15), frame(nn))
+for sy in (1, -1):
+    nose = np.maximum(nose, -sphere(np_ + nn * 1.9 + v(0, sy * 0.7, -0.45), 0.4))
+darkgreen = brows
 
 # ---- Santa hat, slouched back and to the duck's left
 print("hat ...", flush=True)
-HN = unit((-0.48, 0.52, 0.71))
+HN = unit((-0.30, 0.42, 0.86))
 hat_base = HOOD_C + HN * 11.6
 brim_R = float(np.sqrt(HOOD_R ** 2 - 11.6 ** 2))
 trim = torus(hat_base, HN, brim_R + 0.6, 3.0)
 p0 = hat_base + HN * 1.2
 p1 = hat_base + HN * 12.5 + v(-1, 1, 0)
-p2 = hat_base + v(-8.5, 15.5, -1.0)
+p2 = hat_base + v(-6.0, 15.0, -2.5)
 hat = tube(p0, p1, p2, brim_R - 0.3, 2.0, n=36, k=1.2)
-pompom = sphere(p2 + unit(p2 - p1) * 2.0, 4.3)
+pompom = sphere(p2 + unit(p2 - p1) * 2.0, 4.4)
+fluff = noise(1.7, 1.7)
+trim = trim - 0.32 * fluff
+pompom = pompom - 0.38 * fluff
+del fluff
 
 # ---- Jeep spare tire on the back
 print("spare tire ...", flush=True)
@@ -321,13 +407,16 @@ PARTS = [
     ("beak", beak, "orange"),
     ("eyes", eyes, "black"),
     ("pupils", pupils, "black"),
+    ("nose", nose, "black"),
+    ("lids", lids, "green"),
     ("hood_eyes", heyes, "yellow"),
-    ("brows_nose", darkgreen, "darkgreen"),
+    ("brows", darkgreen, "darkgreen"),
+    ("hands", hands, "green"),
     ("pompom", pompom, "white"),
     ("wheel", rimw, "white"),
     ("tire", tire, "black"),
     ("hat_trim", trim, "white"),
-    ("costume", green, "green"),
+    ("costume", np.minimum.reduce([green, snout, furrow]), "green"),
     ("hat", hat, "red"),
     ("face", face, "yellow"),
 ]
@@ -348,10 +437,13 @@ del X, Y, Z, floor
 # ---------------------------------------------------------------- meshing
 def mesh_field(field):
     f = np.pad(field, 1, constant_values=1.0)
+    f[f == 0] = 1e-5  # no vertices exactly on grid points (avoids slivers)
     verts, faces, _, _ = marching_cubes(f, level=0.0, spacing=(H, H, H))
     verts += np.array([xs[0], ys[0], zs[0]]) - H
-    m = trimesh.Trimesh(verts, faces, process=True)
-    m.merge_vertices()
+    # keep marching-cubes connectivity as-is: merging by position can pinch
+    # thin fur strands into non-manifold edges
+    m = trimesh.Trimesh(verts, faces, process=False)
+    m.remove_unreferenced_vertices()
     if m.volume < 0:
         m.invert()
     return m
@@ -400,7 +492,8 @@ def main():
 
     print("meshing single-color solid ...", flush=True)
     single = from_manifold(to_manifold(mesh_field(solid)) - cutter)
-    single.export(os.path.join(OUT, "grumpy_trail_duck_single.stl"))
+    single = max(single.split(only_watertight=False), key=lambda b: abs(b.volume))  # drop specks
+    single.export(os.path.join(OUT, "grinch_jeep_duck_single.stl"))
     print(f"  single: {len(single.faces)} tris, watertight={single.is_watertight}, "
           f"bounds={np.round(single.bounds, 1).tolist()}", flush=True)
 
@@ -411,13 +504,13 @@ def main():
         if col == "green":
             m = from_manifold(to_manifold(m) - cutter)
         # drop marching-cubes specks smaller than 0.5 mm^3
-        bits = [b for b in m.split(only_watertight=False) if abs(b.volume) > 0.5]
+        bits = [b for b in m.split(only_watertight=False) if abs(b.volume) > 1.0]
         m = trimesh.util.concatenate(bits)
         meshes[col] = m
         m.export(os.path.join(OUT, "parts", f"{col}.stl"))
         print(f"  {col}: {len(m.faces)} tris, {len(bits)} piece(s), vol={m.volume:.0f} mm^3", flush=True)
 
-    write_3mf(os.path.join(OUT, "grumpy_trail_duck_multicolor.3mf"), meshes)
+    write_3mf(os.path.join(OUT, "grinch_jeep_duck_multicolor.3mf"), meshes)
 
     print("done", flush=True)
 
@@ -443,11 +536,11 @@ def write_3mf(path, meshes):
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<model unit="millimeter" xml:lang="en-US" '
         'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">'
-        '<metadata name="Title">Grumpy Trail Duck</metadata>'
+        '<metadata name="Title">Grinch Jeep Duck</metadata>'
         '<resources>'
         f'<basematerials id="1">{mats}</basematerials>'
         + "".join(objs) +
-        f'<object id="{asm_id}" name="Grumpy Trail Duck" type="model"><components>{comps}</components></object>'
+        f'<object id="{asm_id}" name="Grinch Jeep Duck" type="model"><components>{comps}</components></object>'
         '</resources>'
         f'<build><item objectid="{asm_id}" transform="1 0 0 0 1 0 0 0 1 100 100 0"/></build>'
         '</model>')
