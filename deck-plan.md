@@ -2,31 +2,20 @@
 
 One change at a time, in this order. Each step gets your OK before the next.
 
-## Step 1. Aesthetic: soft, warm, real (START HERE)
-Reference: Kevin T. Ngo (kevintngo.com). Paper crane, "what do you love?", "borrowed light".
+## Step 1. Calm colors (DONE)
+Kept the original layouts and fonts and changed only the colors, for a meditative, calm feel.
 
-What that look is made of:
-- **Paper you can almost touch:** warm cream paper, dotted grid, notebook lines, torn edges, soft shadows where paper sits on paper.
-- **Hand-drawn lines:** ink outlines, hatching and circles around key numbers. It looks drawn, but every line follows the same rules.
-- **Warm light:** sunset ochre, terracotta, peach, with soft creamy gradients like light through a window.
-- **One deep, calm color:** night indigo replaces black.
-- **Friendly faces:** small rosy, human touches. It's emotional, never childish.
-
-Proposed palette (from his work):
-
-| Role | Color | Replaces |
+| Role | Color | Was |
 |---|---|---|
-| Paper (background) | cream #F5EFE3 → peach gradient | gray-white |
-| Ink (text, outlines) | deep indigo #1E2253 | black |
-| The problem | terracotta #C8643B | red |
-| The fix | sunset ochre #E4AD49 | yellow |
-| Calm and trust | dusk blue #324084 | navy |
-| Lines and hatching | warm brown #6B4A35 | — |
-| Logo only | Hellhound red bolt | — |
+| Dark background | deep dusk #1F2233 | black |
+| Light background | eggshell #F4F1DE | gray-white |
+| The gap | coral #E07A5F (small text: #A34A33) | red |
+| The fix | sand #F2CC8F | yellow |
+| The plan | sage #2E4A4A | navy |
 
-How we do it: restyle 2 slides first (the opener and the $1.22 slide) as a test. You approve the look, then it rolls to all 14.
+The hand-drawn look test was tried and dropped.
 
-## Step 2. Football slide + tone pass
+## Step 2. Football slide (DONE, slide 3) + tone pass
 - New slide: we scored 35, they scored 43 (the real ratio, $1.22 out per $1.00 in).
 - Offense = money in. Defense = gear buys and extras. Our crew is our own team.
 - Tone: respectful, specific and positive across every slide.
