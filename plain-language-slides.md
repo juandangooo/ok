@@ -1,6 +1,6 @@
 # Plain-language text for slides 5 and 6
 
-Paste this into Figma. Every number is the same as before. Only the words changed.
+Paste this into Figma. Every number stays the same. The words are simpler.
 
 ---
 
@@ -8,9 +8,9 @@ Paste this into Figma. Every number is the same as before. Only the words change
 
 **Eyebrow:** [WHERE WE GO FROM HERE]
 
-**Title:** THREE WAYS TO STOP LOSING MONEY.
+**Title:** THREE WAYS TO START MAKING MONEY.
 
-**Under the title:** Right now we lose $18,826 every month. Here are three ways to fix it. None of them cut anyone's pay.
+**Under the title:** Right now we lose $18,826 every month. Here are three ways to fix it. Everyone keeps their pay in all three.
 
 **Red circle:**
 - WE LOSE
@@ -20,12 +20,12 @@ Paste this into Figma. Every number is the same as before. Only the words change
 **Option A**
 - Label: OPTION A · WORK MORE
 - Big: 7 MORE GIGS A MONTH
-- Small: About 24 gigs a month becomes about 31. Prices stay the same. → We stop losing money.
+- Small: About 24 gigs a month becomes about 31. Prices stay the same. → Money in equals money out.
 
 **Option B**
 - Label: OPTION B · CHARGE A BIT MORE, WORK A BIT MORE
 - Big: +10% PRICES, 3 MORE GIGS
-- Small: Charge 10% more on new jobs and book about 3 more gigs a month. → We stop losing money.
+- Small: Charge 10% more on new jobs and book about 3 more gigs a month. → Money in equals money out.
 
 **Option C (yellow box)**
 - Label: OPTION C · OUR PICK
@@ -38,7 +38,7 @@ Paste this into Figma. Every number is the same as before. Only the words change
 
 ## Slide 6: Step by step (replaces the waterfall chart)
 
-Delete the bars. Use four rows instead, one per line, with the "where we land" number big on the right.
+Replace the bars with four rows, one per line, with the "where we land" number big on the right.
 The steps are in the same order as slide 7, so the numbers match.
 
 **Eyebrow:** [OPTION C, STEP BY STEP]
@@ -52,7 +52,7 @@ The steps are in the same order as slide 7, so the numbers match.
 | Today | | **−$18,826** (red) |
 | 1. Hold off on big gear buys for a year | saves $9,224 | **−$9,602** (red) |
 | 2. Charge 10% more on new jobs | brings in $8,676 | **−$926** (red) |
-| 3. Spend 10% less on extras (not pay) | saves $1,750 | **+$824** (yellow) |
+| 3. Spend 10% less on extras | saves $1,750 | **+$824** (yellow) |
 
 **One line at the bottom:** Minus means we're losing money that month. Plus means we're making money.
 
@@ -64,9 +64,23 @@ The steps are in the same order as slide 7, so the numbers match.
 
 | Instead of | Say |
 |---|---|
-| break even | stop losing money |
+| break even | money in equals money out |
 | P&L | QuickBooks report of money in vs. money out |
 | net / net income | what's left over (or what we're short) |
 | show costs | what each gig costs to put on |
 | other costs / overhead | everything else we pay for |
 | margin | what we keep from each dollar |
+
+---
+
+## Lines already in Figma to rewrite (they use "not X, Y" framing)
+
+| Slide | Now | Change to |
+|---|---|---|
+| 2 | Not a crisis. A gap we can see, measure, and close. | A gap we can see, measure, and close. |
+| 8 | FOR US: one 10% step, not a 20% jump. | FOR US: one 10% step at a time. |
+| 11 | NOT A DOOMSDAY. A TO-DO LIST. | HERE'S OUR TO-DO LIST. |
+| 12 | New quotes only, one step, not a jump. | Only on new quotes, in one 10% step. We track bookings every month and adjust. |
+| 12 | No. Payroll is untouched in all three paths. | Everyone keeps their pay in all three paths. |
+| 12 | No. $110,684 bought gear we keep. | It bought $110,684 of gear we keep. |
+| 12 | Not in this data: the P&L shows profit, not the bank balance. | The balance sheet shows that. It's our next report to pull. |
