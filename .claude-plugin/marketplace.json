@@ -2,7 +2,7 @@
   "name": "juandangooo-themes",
   "owner": { "name": "juandangooo" },
   "plugins": [
-    { "name": "last-horizon", "source": "./plugins/last-horizon", "description": "Last Horizon look for Claude Code: dark palette, monospace tiles, and a portrait wallpaper whose eyes open and close." },
-    { "name": "looks", "source": { "source": "github", "repo": "markimoo09/claude-code-themes" }, "description": "markimoo09's switchable looks, including Neon Tokyo: pixel-art Tokyo at night with the Skytree, Mt Fuji, neon signs and a scramble crossing. Run /look neon-tokyo after installing." }
+    {"name": "last-horizon", "source": "./plugins/last-horizon", "description": "Last Horizon look for Claude Code: dark palette, monospace tiles, and a portrait wallpaper whose eyes open and close."},
+    {"name": "neon-tokyo", "source": "./plugins/neon-tokyo", "description": "Neon Tokyo look for Claude Code: night-indigo palette with hot pink and cyan, and a pixel-art rainy Tokyo night wallpaper with flickering neon signs and expressway traffic."}
   ]
 }
