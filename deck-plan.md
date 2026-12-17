@@ -2,18 +2,16 @@
 
 One change at a time, in this order. Each step gets your OK before the next.
 
-## Step 1. Forest calm colors + soft gradients (DONE)
-Kept the original layouts and fonts and changed only the colors: earthy, grounded, calm. Slide backgrounds are now soft diagonal gradients.
+## Step 1. Clean colors (DONE)
+Simple, neat, clean. Same layouts and fonts. Forest green with gradients was tried and dropped (too heavy).
 
-| Role | Color | Gradient on slide backgrounds |
-|---|---|---|
-| Dark background | pine #1C2B24 | #1C2B24 → #24392F |
-| Light background | oat #F3EFE4 | #F3EFE4 → #EDE3CF |
-| The gap | clay #C9785D (text on light: #9A4A33) | |
-| The fix | honey #E8C27A | #E8C27A → #EFD29A |
-| The plan | moss #2F4A3A | #2F4A3A → #355343 |
-
-Opener color key now reads CLAY = THE GAP / HONEY = THE FIX / MOSS = THE PLAN. Every text passes the contrast check (4.5:1 small, 3:1 large).
+| Role | Color |
+|---|---|
+| Background | white #FFFFFF |
+| Text | charcoal #1A1A1A, gray #555555 |
+| Cards | light gray #F3F3F1 |
+| The gap | red #E4572E (text: #C2410C) |
+| The fix | blue #1F5FD6 (fill: #E6EEFC) |
 
 The hand-drawn look test was tried and dropped.
 
