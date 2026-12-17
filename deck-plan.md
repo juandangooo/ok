@@ -2,16 +2,18 @@
 
 One change at a time, in this order. Each step gets your OK before the next.
 
-## Step 1. Calm colors (DONE)
-Kept the original layouts and fonts and changed only the colors, for a meditative, calm feel.
+## Step 1. Forest calm colors + soft gradients (DONE)
+Kept the original layouts and fonts and changed only the colors: earthy, grounded, calm. Slide backgrounds are now soft diagonal gradients.
 
-| Role | Color | Was |
+| Role | Color | Gradient on slide backgrounds |
 |---|---|---|
-| Dark background | deep dusk #1F2233 | black |
-| Light background | eggshell #F4F1DE | gray-white |
-| The gap | coral #E07A5F (small text: #A34A33) | red |
-| The fix | sand #F2CC8F | yellow |
-| The plan | sage #2E4A4A | navy |
+| Dark background | pine #1C2B24 | #1C2B24 → #24392F |
+| Light background | oat #F3EFE4 | #F3EFE4 → #EDE3CF |
+| The gap | clay #C9785D (text on light: #9A4A33) | |
+| The fix | honey #E8C27A | #E8C27A → #EFD29A |
+| The plan | moss #2F4A3A | #2F4A3A → #355343 |
+
+Opener color key now reads CLAY = THE GAP / HONEY = THE FIX / MOSS = THE PLAN. Every text passes the contrast check (4.5:1 small, 3:1 large).
 
 The hand-drawn look test was tried and dropped.
 
