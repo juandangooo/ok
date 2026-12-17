@@ -15,6 +15,9 @@ Simple, neat, clean. Same layouts and fonts. Forest green with gradients was tri
 
 The hand-drawn look test was tried and dropped.
 
+## Step 1b. Clear the clutter (DONE)
+Source lines on slides 1–12 moved into each slide's speaker notes ("Sources:"). Small corner bolts removed (the big opener bolt stays). Receipt slides 13–15 keep their source lines.
+
 ## Step 2. Football slide (DONE, slide 3) + tone pass
 - New slide: we scored 35, they scored 43 (the real ratio, $1.22 out per $1.00 in).
 - Offense = money in. Defense = gear buys and extras. Our crew is our own team.
