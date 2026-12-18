@@ -2,7 +2,6 @@
   "name": "juandangooo-themes",
   "owner": { "name": "juandangooo" },
   "plugins": [
-    {"name": "last-horizon", "source": "./plugins/last-horizon", "description": "Last Horizon look for Claude Code: dark palette, monospace tiles, and a portrait wallpaper whose eyes open and close."},
-    {"name": "neon-tokyo", "source": "./plugins/neon-tokyo", "description": "Neon Tokyo look for Claude Code: night-indigo palette with hot pink and cyan, and a pixel-art rainy Tokyo night wallpaper with flickering neon signs and expressway traffic."}
+    {"name": "last-horizon", "source": "./plugins/last-horizon", "description": "Last Horizon look for Claude Code: dark palette, monospace tiles, and a portrait wallpaper whose eyes open and close."}
   ]
 }
