@@ -288,3 +288,24 @@ with open(STL_OUT, 'wb') as f:
         l = sum(x*x for x in n) ** 0.5 or 1
         f.write(struct.pack('<12fH', *[x / l for x in n], *A, *B, *C, 0))
 print('wrote', STL_OUT, len(tris), 'triangles')
+
+# Coloured OBJ + MTL (Blender: File > Import > Wavefront (.obj) keeps the colours).
+OBJ_OUT = OUT.rsplit('.', 1)[0] + '.obj'
+MTL_NAME = OBJ_OUT.rsplit('/', 1)[-1].rsplit('.', 1)[0] + '.mtl'
+MAT = {1: ('black', FILAMENTS[0]), 2: ('lime', FILAMENTS[1]), 3: ('grey', FILAMENTS[2]), 4: ('white', FILAMENTS[3])}
+with open(OUT.rsplit('.', 1)[0] + '.mtl', 'w') as m:
+    for name, hexc in MAT.values():
+        r, g, b = (int(hexc[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        m.write(f'newmtl {name}\nKd {r:.4f} {g:.4f} {b:.4f}\nKa 0 0 0\nKs 0.1 0.1 0.1\nd 1\nillum 2\n\n')
+with open(OBJ_OUT, 'w') as o:
+    o.write(f'# 8-bit Kan Kan\nmtllib {MTL_NAME}\n')
+    base = 1
+    for name, letters, slot in PARTS:
+        cells = solid if letters is None else {(r, c) for (r, c) in solid if grid[r][c] in letters}
+        z0, z1 = (FACE, DEPTH) if letters is None else (0.0, FACE)
+        verts, tris = mesh_for(cells, z0, z1)
+        o.write(f'o {name}\nusemtl {MAT[slot][0]}\n')
+        o.writelines(f'v {x} {y} {z}\n' for x, y, z in verts)
+        o.writelines(f'f {a + base} {b + base} {c + base}\n' for a, b, c in tris)
+        base += len(verts)
+print('wrote', OBJ_OUT)
