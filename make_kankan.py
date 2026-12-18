@@ -272,3 +272,19 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr(name, data)
     z.writestr('Metadata/plate_1.png', thumb.getvalue())
 print('size mm:', round(W * PX, 1), 'x', round(H * PX, 1), 'x', DEPTH)
+
+# Single-piece STL (e.g. for Tinkercad, which imports STL/OBJ but not 3MF).
+# Whole figure as one solid, face-down, 0..DEPTH mm.
+import struct
+STL_OUT = OUT.rsplit('.', 1)[0] + '.stl'
+verts, tris = mesh_for(solid, 0.0, DEPTH)
+with open(STL_OUT, 'wb') as f:
+    f.write(b'8-bit Kan Kan'.ljust(80, b' '))
+    f.write(struct.pack('<I', len(tris)))
+    for a, b, c in tris:
+        A, B, C = verts[a], verts[b], verts[c]
+        u = [B[i] - A[i] for i in range(3)]; w = [C[i] - A[i] for i in range(3)]
+        n = [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]]
+        l = sum(x*x for x in n) ** 0.5 or 1
+        f.write(struct.pack('<12fH', *[x / l for x in n], *A, *B, *C, 0))
+print('wrote', STL_OUT, len(tris), 'triangles')
