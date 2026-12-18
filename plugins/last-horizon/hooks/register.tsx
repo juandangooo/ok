@@ -11,7 +11,7 @@ const STILL_PORTRAIT = BLINK.replace(/<style>[\s\S]*?<\/style>/, '')
 // Frost on the bottom bar alone. The app's own glass frosts every panel at
 // once, the conversation column included, so it is turned off below and the
 // wallpaper carries its own frost instead: the portrait once, sharp, and a
-// blurred, light-veiled copy of it masked to a strip along the foot of the
+// blurred, shadow-veiled copy of it masked to a strip along the foot of the
 // window, where the bar sits. The outer svg has no viewBox so its units are
 // the window's points, and the strip stays BAR tall on any screen. Above it
 // the frost fades in over FADE points on an eased gradient, so the sharp
@@ -44,7 +44,7 @@ function frostBar(portrait: string): string {
     inner +
     '<g mask="url(#lh-bar)">' +
     '<g filter="url(#lh-frost)"><use href="#lh-pic"/></g>' +
-    '<rect width="100%" height="100%" fill="#fff1e8" fill-opacity="0.3"/>' +
+    '<rect width="100%" height="100%" fill="#1d1411" fill-opacity="0.35"/>' +
     '</g>' +
     '</svg>'
   )
@@ -219,9 +219,9 @@ export const register: Register = on => {
     const phone = e.surface === 'mobile'
 
     if (e.props.scene !== 'still') {
-      return <Svg source={phone ? PHONE_BLINK : BLINK_SCENE} alt="A pastel painted close-up of a face looking up into dawn light, eyes softly opening and closing" isInteractive />
+      return <Svg source={phone ? PHONE_BLINK : BLINK_SCENE} alt="A painted close-up of a face looking up, eyes slowly opening and closing" isInteractive />
     }
 
-    return <Svg source={phone ? PHONE_STILL : STILL} alt="A pastel painted close-up of a face looking up into dawn light" isInteractive />
+    return <Svg source={phone ? PHONE_STILL : STILL} alt="A painted close-up of a face looking up" isInteractive />
   })
 }
